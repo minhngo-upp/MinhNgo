@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngo Quang Minh · The Meal Clinic Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #effaf6;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-2: #e1f6ee;
+      --text: #101817;
+      --muted: #63746f;
+      --faint: #9aaca6;
+      --line: rgba(25, 84, 68, 0.10);
+      --green: #1fa37a;
+      --amber: #d69a2d;
+      --teal: #28b7a2;
+      --coral: #d87563;
+      --purple: #8c7be8;
+      --forest: #123f33;
+      --forest-deep: #09231d;
+      --mint-soft: rgba(31, 163, 122, 0.10);
+      --amber-soft: rgba(214, 154, 45, 0.10);
+      --shadow-soft: 0 22px 70px rgba(24, 122, 91, 0.10);
+      --shadow-card: 0 14px 38px rgba(31, 91, 75, 0.07);
+      --radius: 22px;
+      --mono: "DM Mono", monospace;
+      --font-mono: var(--mono);
+      --fg: var(--text);
+      --card-border: var(--line);
+      --accent-green: #b8e04a;
+      --display: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Manrope", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 16px;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(31, 163, 122, 0.14), transparent 30%),
+        radial-gradient(circle at 82% 18%, rgba(40, 183, 162, 0.12), transparent 28%),
+        linear-gradient(180deg, #effaf6 0%, #f7fcfa 52%, #eefaf6 100%);
+    }
+
+    .ecg-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: .14;
+    }
+    .ecg-bg svg {
+      position: absolute;
+      top: 22vh;
+      left: -12vw;
+      width: 124vw;
+      min-width: 1200px;
+      height: 260px;
+    }
+    .ecg-line {
+      fill: none;
+      stroke: rgba(31, 163, 122, 0.16);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 22 18;
+      animation: ecgDrift 18s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(31, 163, 122, 0.10));
+    }
+    .ecg-line:nth-child(2) {
+      transform: translateY(78px);
+      opacity: .58;
+      animation-duration: 24s;
+      animation-direction: reverse;
+    }
+    @keyframes ecgDrift {
+      from { stroke-dashoffset: 0; transform: translateX(0); }
+      to { stroke-dashoffset: -240; transform: translateX(90px); }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .cursor, .cursor-dot {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+    }
+    .cursor { width: 34px; height: 34px; border: 1px solid rgba(31,163,122,.36); transition: width .2s, height .2s, border-color .2s; }
+    .cursor-dot { width: 5px; height: 5px; background: var(--forest); }
+    .cursor.active { width: 54px; height: 54px; border-color: var(--teal); }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px clamp(18px, 4vw, 58px);
+      background: rgba(239, 250, 246, 0.82);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .nav-links { display: flex; gap: 20px; color: var(--muted); }
+    .nav a:hover { color: var(--green); }
+
+    section { position: relative; padding: clamp(72px, 9vw, 128px) clamp(18px, 5vw, 80px); }
+    .section-inner { max-width: 1240px; margin: 0 auto; position: relative; z-index: 2; }
+    .mono-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .11em;
+    }
+    .muted { color: var(--muted); }
+    .serif-accent { font-family: var(--display); font-style: normal; color: var(--green); font-weight: 800; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .75s ease, transform .75s ease, filter .75s ease; filter: blur(5px); }
+    .reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+    .chapter-section { min-height: 100vh; scroll-margin-top: 76px; }
+    .chapter-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .chapter-kicker::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: var(--green);
+    }
+    .journey-rail {
+      position: fixed;
+      left: clamp(14px, 2vw, 28px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: grid;
+      gap: 12px;
+    }
+    .journey-dot {
+      width: 8px;
+      height: 8px;
+      border: 1px solid rgba(18,63,51,.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      transition: height .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .journey-dot.active {
+      height: 34px;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .about {
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      padding-top: 92px;
+      overflow: hidden;
+    }
+    .about::before, .hero::before,
+    .about::after, .hero::after { display: none; }
+    @keyframes floatOrb { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(34px, -28px, 0); } }
+
+    .about-grid {
+      min-height: calc(100vh - 164px);
+      display: grid;
+      grid-template-rows: auto 1fr auto auto auto;
+      gap: clamp(28px, 4vw, 48px);
+    }
+    .identity h1 {
+      margin: 14px 0 12px;
+      max-width: none;
+      font-size: clamp(48px, 7.2vw, 92px);
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .role-line { color: var(--muted); font-size: 16px; line-height: 1.55; }
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-self: center; }
+    .bio-block, .blockquote, .nfr-card, .module-card, .entity-card, .stat-block, .fr-item, .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+    }
+    .bio-block { padding: 26px; }
+    .bio-block p { color: var(--muted); line-height: 1.72; margin: 14px 0 0; max-width: 58ch; }
+    .credential-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 24px;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 8px 11px;
+      background: rgba(255,255,255,.72);
+      white-space: nowrap;
+    }
+    .credential-strip .pill {
+      display: inline-flex;
+      padding: 5px 14px;
+      border: 1px solid rgba(240,237,228,0.12);
+      border-radius: 100px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin: 4px 4px;
+    }
+    .timeline { display: grid; gap: 14px; max-width: 880px; }
+    .timeline-entry { display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: start; }
+    .timeline-year { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; padding-top: 3px; }
+    .timeline-body { border-left: 1px solid rgba(31, 163, 122, 0.18); padding-left: 18px; }
+    .timeline-title { font-weight: 700; font-size: 16px; }
+    .timeline-context { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .timeline-impact { color: var(--muted); font-family: var(--display); font-style: normal; font-size: 13px; margin-top: 5px; }
+    .scroll-cta {
+      justify-self: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      animation: pulseText 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseText { 0%, 100% { opacity: .42; } 50% { opacity: 1; } }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero::before { right: 2%; top: 12%; background: rgba(31,163,122,.18); }
+    .hero::after { left: 10%; bottom: 7%; background: rgba(29,143,133,.20); }
+    .hero h2 {
+      margin: 18px 0;
+      font-size: clamp(54px, 9vw, 106px);
+      line-height: .95;
+      letter-spacing: 0;
+      max-width: 1030px;
+    }
+    .hero-copy {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.58;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .overview { border-top: 1px solid var(--line); }
+    .section-title {
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1;
+      letter-spacing: 0;
+      margin: 12px 0 32px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stat-block {
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--line);
+      min-height: 170px;
+    }
+    .stat-block:last-child { border-right: 1px solid var(--line); }
+    .stat-value { font-size: 42px; font-weight: 800; letter-spacing: 0; color: var(--green); }
+    .stat-label { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+    .stat-bar { height: 2px; background: rgba(211,238,218,.12); margin-top: 24px; overflow: hidden; }
+    .stat-bar span { display: block; height: 100%; width: 0; background: var(--green); transition: width 1.2s ease; }
+    .visible .stat-bar span { width: var(--w, 80%); }
+
+    .documents { border-top: 1px solid var(--line); }
+    .about, .hero, .overview, .documents { border-bottom: 1px solid var(--line); }
+    .chapter-section::after {
+      content: attr(data-chapter);
+      position: absolute;
+      right: clamp(18px, 4vw, 58px);
+      bottom: 28px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(18,63,51,.16);
+    }
+    .doc-section {
+      border-top: 0;
+      padding-top: 46px;
+      scroll-margin-top: 92px;
+    }
+    .doc-section:nth-child(even) {
+      background:
+        linear-gradient(90deg, rgba(31,163,122,.055), transparent 42%),
+        linear-gradient(rgba(255,255,255,.56), rgba(255,255,255,.56));
+      margin-left: calc(clamp(18px, 5vw, 80px) * -0.22);
+      margin-right: calc(clamp(18px, 5vw, 80px) * -0.22);
+      padding-left: calc(clamp(18px, 5vw, 80px) * 0.22);
+      padding-right: calc(clamp(18px, 5vw, 80px) * 0.22);
+      border-radius: var(--radius);
+    }
+    .tab-bar {
+      position: sticky;
+      top: 58px;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.76);
+      backdrop-filter: blur(18px);
+      margin-bottom: 34px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .tab-btn {
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 16px 10px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tab-btn:last-child { border-right: 0; }
+    .tab-btn.active { color: #fff; background: var(--green); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .doc-section { margin: 64px 0; }
+    .portfolio-step {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 24px;
+      margin: 64px 0;
+      position: relative;
+    }
+    .portfolio-step-marker {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .portfolio-step-marker::after {
+      content: "";
+      position: absolute;
+      top: 54px;
+      bottom: -64px;
+      width: 1px;
+      background: rgba(31,163,122,0.18);
+    }
+    .portfolio-step:last-child .portfolio-step-marker::after { display: none; }
+    .portfolio-step-number {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(31,163,122,0.24);
+      border-radius: 100px;
+      background: var(--surface);
+      color: var(--green);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      z-index: 1;
+    }
+    .portfolio-step-content.doc-section {
+      margin: 0;
+      padding-top: 0;
+    }
+    .doc-heading {
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      margin: 0 0 18px;
+    }
+    .doc-copy { color: var(--muted); line-height: 1.72; max-width: 900px; }
+
+    .blockquote {
+      padding: 28px;
+      border-left: 0;
+      margin: 24px 0;
+      background: linear-gradient(135deg, #cdeee3 0%, #e2f6ef 100%);
+      color: #fff;
+      box-shadow: 0 20px 56px rgba(31, 163, 122, 0.12);
+    }
+    .blockquote .mono-label { color: #267a64; }
+    .blockquote blockquote {
+      margin: 0;
+      color: var(--forest);
+      font-family: var(--display);
+      font-style: normal;
+      font-weight: 600;
+      font-size: clamp(22px, 2.6vw, 32px);
+      line-height: 1.28;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      font-size: 14px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.76);
+      box-shadow: var(--shadow-card);
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--line);
+      padding: 14px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .data-table th {
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 11px;
+      color: var(--green);
+      background: rgba(31,163,122,.08);
+    }
+    .data-table td { color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .fr-list { display: grid; gap: 12px; }
+    .fr-item { padding: 18px; display: grid; grid-template-columns: 82px 1fr; gap: 14px; }
+    .fr-id { font-family: var(--mono); color: var(--green); font-size: 12px; }
+    .fr-item strong { display: block; margin-bottom: 6px; }
+    .fr-item p, .nfr-card p, .module-card p, .entity-card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .nfr-card, .module-card, .entity-card { padding: 20px; }
+    .nfr-card.purple { border-color: rgba(140,123,232,.18); background: rgba(140,123,232,.06); }
+    .module-card h4, .entity-card h4, .nfr-card h4 { margin: 0 0 10px; font-size: 17px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px; margin-top: 18px; }
+    .skill-card { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+    .skill-name { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .skill-proof { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 16px; }
+    .skill-bar { height: 2px; background: rgba(240,237,228,0.08); overflow: hidden; transform-origin: left; border-radius: 999px; }
+    .skill-bar-fill { display: block; height: 100%; background: var(--accent-green); transform: scaleX(0); transform-origin: left; transition: transform 0.8s ease; }
+    .skill-card.in-view .skill-bar-fill { transform: scaleX(1); }
+    .role-ok { color: #b8e04a; font-family: var(--font-mono); font-weight: 700; }
+    .role-no { color: var(--muted); font-family: var(--font-mono); }
+    .rule-id { font-family: var(--mono); font-size: 12px; color: var(--green); background: rgba(31,163,122,.09); padding: 3px 8px; border-radius: 999px; }
+    .nfr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px; }
+    .nfr-grid .nfr-card { background: rgba(62,207,178,0.04); border: 1px solid rgba(62,207,178,0.1); padding: 20px; box-shadow: none; }
+    .nfr-id { font-family: var(--font-mono); color: #3ecfb2; font-size: 10px; margin-bottom: 8px; }
+    .nfr-metric { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .nfr-target { font-family: var(--font-mono); color: #3ecfb2; font-size: 13px; }
+    .api-list { display: block; }
+    .api-row { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid rgba(240,237,228,0.04); background: rgba(255,255,255,.58); }
+    .method { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 3px; min-width: 48px; text-align: center; }
+    .method-get { background: rgba(62,207,178,0.1); color: #3ecfb2; }
+    .method-post { background: rgba(184,224,74,0.1); color: #b8e04a; }
+    .method-put { background: rgba(240,168,50,0.1); color: #f0a832; }
+    .method-patch { background: rgba(155,141,232,0.1); color: #9b8de8; }
+    .api-path { font-family: var(--font-mono); color: var(--fg); font-size: 12px; flex: 1; overflow-wrap: anywhere; }
+    .api-desc { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .entity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px; }
+    .entity-grid .entity-card { padding: 0; overflow: hidden; background: rgba(255,255,255,.82); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+    .entity-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; background: rgba(155,141,232,0.08); border-bottom: 1px solid var(--card-border); }
+    .entity-name { font-family: var(--font-mono); color: #9b8de8; font-size: 13px; }
+    .entity-pk { font-family: var(--font-mono); color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .entity-field { display: flex; justify-content: space-between; gap: 12px; padding: 6px 20px; border-bottom: 1px solid rgba(240,237,228,0.03); }
+    .entity-field:last-child { border-bottom: 0; }
+    .field-name { font-family: var(--font-mono); font-size: 11px; color: rgba(240,237,228,0.75); overflow-wrap: anywhere; }
+    .field-name.field-pk { color: #f0a832; }
+    .field-name.field-fk { color: #9b8de8; }
+    .field-type { font-family: var(--font-mono); font-size: 11px; color: var(--muted); line-height: 1.45; text-align: right; }
+
+    .flow-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 28px; align-items: stretch; }
+    .flow-step {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.76);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 86px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--forest);
+      position: relative;
+    }
+    .flow-step::after {
+      content: "→";
+      position: absolute;
+      right: -17px;
+      top: 50%;
+      color: var(--faint);
+      transform: translateY(-50%);
+    }
+    .flow-step:last-child::after { display: none; }
+    .flow-step.broken { border-color: rgba(216,117,99,.28); background: rgba(216,117,99,.08); color: var(--coral); }
+    .flow-step.good { border-color: rgba(31,163,122,.18); background: var(--mint-soft); }
+    .number-card {
+      counter-increment: step;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+    }
+    .number-card::before {
+      content: counter(step, decimal-leading-zero);
+      display: block;
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+    .number-grid { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .number-card h4 { margin: 0 0 8px; }
+    .number-card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .callout { padding: 22px; border-left: 0; color: #6a531e; line-height: 1.65; background: linear-gradient(90deg, var(--amber-soft), rgba(255,255,255,.76)); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+    .diagram {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.8);
+      padding: 22px;
+      overflow-x: auto;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .diagram .green { color: var(--green); }
+    .diagram .amber { color: var(--amber); }
+    .diagram .teal { color: var(--teal); }
+    .diagram .coral { color: var(--coral); }
+    .diagram .purple { color: var(--purple); }
+
+    .bridge {
+      display: grid;
+      grid-template-columns: 1fr 170px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .bridge-center {
+      text-align: center;
+      font-family: var(--mono);
+      color: var(--teal);
+      border: 1px dashed rgba(40,183,162,.30);
+      padding: 18px 10px;
+      border-radius: var(--radius);
+    }
+    .checkbox-list { display: grid; gap: 10px; }
+    .check-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(255,255,255,.76);
+    }
+    .fake-check { width: 16px; height: 16px; border: 1px solid var(--muted); flex: 0 0 auto; }
+
+    footer { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+    .footer-brand { font-family: var(--display); font-size: 48px; line-height: .95; font-weight: 800; color: var(--forest); letter-spacing: -0.03em; }
+    .footer-sub { margin-top: 8px; color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+    .footer-meta { display: grid; gap: 8px; text-align: right; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .footer-accent { color: #b8e04a; }
+
+    @media (max-width: 900px) {
+      body { cursor: auto; }
+      .cursor, .cursor-dot { display: none; }
+      .journey-rail { display: none; }
+      .bio-grid, .grid-2, .grid-3, .grid-4, .bridge, .number-grid, .stat-row { grid-template-columns: 1fr; }
+      .portfolio-step { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
+      .portfolio-step-number { width: 40px; height: 40px; }
+      .portfolio-step-marker::after { top: 46px; }
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+      .flow-strip { grid-template-columns: 1fr; }
+      .flow-step::after { display: none; }
+      .tab-bar { grid-template-columns: 1fr; position: static; }
+      .tab-btn { border-right: 0; border-bottom: 1px solid var(--line); }
+      .nav { align-items: flex-start; gap: 12px; }
+      .nav-links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+      .api-row { flex-wrap: wrap; }
+      footer { padding: 56px 24px; flex-direction: column; align-items: flex-start !important; gap: 24px; }
+      .footer-meta { text-align: left; }
+    }
+    @media (max-width: 560px) {
+      section { padding-left: 16px; padding-right: 16px; }
+      .identity h1 { white-space: normal; font-size: clamp(48px, 16vw, 72px); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .timeline-entry { grid-template-columns: 1fr; gap: 8px; }
+      .timeline-year { text-align: left; }
+      .fr-item { grid-template-columns: 1fr; }
+      .data-table { font-size: 12px; }
+      .data-table th, .data-table td { padding: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ecg-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path class="ecg-line" d="M0 134 H130 L154 134 L170 92 L196 178 L226 134 H360 L384 134 L402 110 L424 150 L448 134 H610 L636 134 L654 72 L686 198 L718 134 H890 L914 134 L936 112 L964 156 L992 134 H1160 L1188 134 L1208 86 L1240 184 L1272 134 H1440" />
+      <path class="ecg-line" d="M0 132 H180 L208 132 L226 102 L252 162 L282 132 H454 L482 132 L502 84 L534 188 L568 132 H720 L746 132 L768 108 L794 154 L824 132 H1010 L1038 132 L1058 94 L1082 174 L1116 132 H1440" />
+    </svg>
+  </div>
+  <div class="journey-rail" aria-hidden="true">
+    <span class="journey-dot active" data-dot="about-me"></span>
+    <span class="journey-dot" data-dot="project-hero"></span>
+    <span class="journey-dot" data-dot="overview"></span>
+    <span class="journey-dot" data-dot="documents"></span>
+  </div>
+  <div class="cursor"></div>
+  <div class="cursor-dot"></div>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="#about-me">Ngo Quang Minh</a>
+    <div class="nav-links">
+      <a href="#about-me">About</a>
+      <a href="#overview">Overview</a>
+      <a href="#documents">Documents</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="about chapter-section" id="about-me" data-chapter="about-me">
+      <div class="section-inner about-grid">
+        <div class="identity reveal">
+          <div class="mono-label">Product Owner · HealthTech · AI Digital Products</div>
+          <h1>Ngo Quang Min<span class="serif-accent">h</span></h1>
+          <div class="role-line">Building AI-powered products from research, roadmap, requirements, delivery, and post-launch iteration.</div>
+        </div>
+
+        <div class="bio-grid">
+          <div class="bio-block reveal">
+            <div class="mono-label">Currently</div>
+            <p>I am Product Owner at The Meal, leading AI-powered product work across conversational AI, meal planning, food analysis, and internal software for sales and clinic operations. My focus is turning user behavior, stakeholder needs, and product metrics into delivery-ready roadmaps and requirements.</p>
+          </div>
+          <div class="bio-block reveal">
+            <div class="mono-label">Background</div>
+            <p>My background combines HealthTech product ownership, clinic workflow mapping, user research, sprint planning, backlog grooming, KPI tracking, and cross-functional execution. Before The Meal, I worked as Product Owner Intern at ProxGlobal and studied Business Administration in English at National Economics University.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:24px;">
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Product Optimization</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Feature Prioritization</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">User Research</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Roadmap Planning</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Stakeholder Management</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Cross-functional Collaboration</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">A/B Testing</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">User Behavior Analysis</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">KPI Tracking</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Power BI</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Excel</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">PRD</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">SRS</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FRS</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ERD</span>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline-entry">
+            <div class="timeline-year">Aug 2025 — now</div>
+            <div class="timeline-body"><div class="timeline-title">Product Owner</div><div class="timeline-context">The Meal</div><div class="timeline-impact">Grew the mobile product to 10,000 organic users in 2 months through AI-powered features, positioning, onboarding, and post-launch iteration.</div></div>
+          </div>
+          <div class="timeline-entry">
+            <div class="timeline-year">Oct 2024 — Jan 2025</div>
+            <div class="timeline-body"><div class="timeline-title">Product Owner Intern</div><div class="timeline-context">ProxGlobal</div><div class="timeline-impact">Coordinated product, marketing, and engineering to launch an AI product to 2,000+ users in one week on a sub-$200 budget.</div></div>
+          </div>
+          <div class="timeline-entry">
+            <div class="timeline-year">2020 — present</div>
+            <div class="timeline-body"><div class="timeline-title">Business Administration in English</div><div class="timeline-context">National Economics University</div><div class="timeline-impact">Built a business foundation for product strategy, operations analysis, communication, and stakeholder management.</div></div>
+          </div>
+        </div>
+
+        <a class="scroll-cta" href="#project-hero">Case Study ↓</a>
+      </div>
+    </section>
+
+    <section class="hero chapter-section" id="project-hero" data-chapter="project-hero">
+      <div class="section-inner reveal">
+        <div class="chapter-kicker">The Clinical Sync Edition</div>
+        <h2>From payment event<br>to doctor-ready <span class="serif-accent">profile</span>.</h2>
+        <p class="hero-copy">The Meal Clinic v3.2 is a HealthTech case study for integrating The Meal Mobile App with a clinical nutrition Webapp. When a patient buys a consultation package, the system syncs 30 days of meal logs, lab reports, and activity data into the doctor's workspace.</p>
+        <div class="hero-meta">
+          <span class="pill">PRD</span><span class="pill">SRS</span><span class="pill">FRS</span><span class="pill">ERD</span><span class="pill">Roadmap</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="overview chapter-section" id="overview" data-chapter="overview">
+      <div class="section-inner">
+        <div class="chapter-kicker reveal">Project Journey</div>
+        <h2 class="section-title reveal">Audiences move through the project one decision at a time.</h2>
+        <div class="overview-grid reveal">
+          <div class="stat-block reveal" style="--w: 100%"><div class="stat-value">0</div><div class="stat-label">Minutes of manual entry after payment sync</div><div class="stat-bar"><span></span></div></div>
+          <div class="stat-block reveal" style="--w: 88%"><div class="stat-value">&lt;5s</div><div class="stat-label">Webhook validation and sync job enqueue SLA</div><div class="stat-bar"><span></span></div></div>
+          <div class="stat-block reveal" style="--w: 90%"><div class="stat-value">90%</div><div class="stat-label">Target complete patient profile rate</div><div class="stat-bar"><span></span></div></div>
+          <div class="stat-block reveal" style="--w: 75%"><div class="stat-value">30d</div><div class="stat-label">Meal, lab, and activity history snapshot window</div><div class="stat-bar"><span></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="documents chapter-section" id="documents" data-chapter="documents">
+      <div class="section-inner">
+        <div class="chapter-kicker reveal">Document System</div>
+        <h2 class="section-title reveal">Five documents, one complete product story.</h2>
+        <div class="tab-bar reveal" role="tablist" aria-label="Document sections">
+          <button class="tab-btn active" data-tab="portfolio" role="tab">Portfolio</button>
+          <button class="tab-btn" data-tab="prd" role="tab">PRD</button>
+          <button class="tab-btn" data-tab="srs" role="tab">SRS</button>
+          <button class="tab-btn" data-tab="frs" role="tab">FRS</button>
+          <button class="tab-btn" data-tab="erd" role="tab">ERD</button>
+        </div>
+
+        <article class="tab-panel active" id="portfolio">
+          <div class="blockquote reveal">
+            <div class="mono-label" style="margin-bottom:14px">The story in 60 seconds</div>
+            <blockquote>"Chị Lan, 36, has been tracking her meals for 3 weeks on The Meal App. She buys a consultation package with Dr. Minh. The moment payment clears, the system automatically pulls her 21-day meal history, lab results and activity data and drops it into Dr. Minh's Webapp — pre-filled, structured, ready. Dr. Minh opens the profile and starts advising immediately. No questions repeated. No time wasted. 0 minutes of manual entry."</blockquote>
+            <div class="chip-row"><span class="pill">Before: 15–20 min entry</span><span class="pill">After: 0 min</span><span class="pill">Sync delay: &lt;5 seconds</span></div>
+          </div>
+
+          <div class="portfolio-step reveal">
+            <div class="portfolio-step-marker"><span class="portfolio-step-number">01</span></div>
+            <div class="portfolio-step-content doc-section">
+              <h3 class="doc-heading">Step 01 — Problem Statement</h3>
+              <p class="doc-copy">The current consultation workflow separates where patients record health behavior from where doctors make clinical decisions. Doctors lose time reconstructing meal history, asking repeated questions, and typing data that already exists in the mobile app.</p>
+              <div class="grid-3">
+                <div class="nfr-card"><h4>Repeated Questions</h4><p>Patients explain the same meals, reports, and activity history during every consultation.</p></div>
+                <div class="nfr-card"><h4>Manual Entry</h4><p>Doctors spend 15–20 minutes entering data instead of interpreting it.</p></div>
+                <div class="nfr-card"><h4>Data Drift</h4><p>Clinical notes are incomplete because they depend on memory and verbal recall.</p></div>
+              </div>
+              <h4 class="mono-label" style="margin-top:28px">As-Is Process</h4>
+              <div class="flow-strip">
+                <div class="flow-step">Patient tracks on Mobile</div><div class="flow-step broken">Data stays in app ✗</div><div class="flow-step">Doctor asks patient verbally</div><div class="flow-step">Doctor types manually</div><div class="flow-step">15–20 min wasted</div>
+              </div>
+              <h4 class="mono-label">To-Be Process</h4>
+              <div class="flow-strip">
+                <div class="flow-step good">Patient tracks</div><div class="flow-step good">Patient pays</div><div class="flow-step good">Auto sync fires</div><div class="flow-step good">Profile autofilled</div><div class="flow-step good">Doctor reads immediately</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="portfolio-step reveal">
+            <div class="step-marker">
+              <div class="step-num-circle">02</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-content">
+              <h2 class="content-h2">Background & Context</h2>
+              <p class="prose">The Meal Clinic is a B2B Webapp for nutrition doctors. The Meal Mobile App is a B2C tracking tool for patients. The goal: a one-way data bridge, Mobile → Webapp, triggered automatically at the moment of highest intent — when the patient pays for a consultation package.</p>
+
+              <table class="data-table" style="margin:32px 0;">
+                <thead>
+                  <tr><th>User</th><th>Primary Need</th><th>Pain Point</th><th>Frequency</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Patient (Mobile)</td><td>Easy tracking + buying consultation packages</td><td>Unsure if data reaches the doctor</td><td>Daily</td></tr>
+                  <tr><td>Doctor (Webapp)</td><td>Complete data to advise accurately from session 1</td><td>Wastes too much time on manual aggregation</td><td>Daily</td></tr>
+                  <tr><td>Admin</td><td>Account & system management</td><td>Lacks sync status monitoring tools</td><td>Weekly</td></tr>
+                </tbody>
+              </table>
+
+              <div class="stat-row">
+                <div class="stat-block">
+                  <div class="stat-num">&gt;95%</div>
+                  <div class="stat-label">Doctors entering profiles manually</div>
+                </div>
+                <div class="stat-block">
+                  <div class="stat-num">100%</div>
+                  <div class="stat-label">Want autofill (12/12 surveyed)</div>
+                </div>
+                <div class="stat-block">
+                  <div class="stat-num">~68%</div>
+                  <div class="stat-label">Patients tracked &gt;7 days pre-consult</div>
+                </div>
+              </div>
+
+              <p class="prose" style="margin-top:32px;">
+                <strong>Tech stack:</strong> React (Webapp) · Node.js (Backend) · PostgreSQL · Redis · AWS S3
+              </p>
+            </div>
+          </div>
+
+          <div class="portfolio-step reveal">
+            <div class="portfolio-step-marker"><span class="portfolio-step-number">03</span></div>
+            <div class="portfolio-step-content doc-section">
+              <h3 class="doc-heading">Step 03 — Alternatives Analysis</h3>
+              <table class="data-table">
+                <thead><tr><th>Option</th><th>Mechanism</th><th>Tradeoff</th><th>Decision</th></tr></thead>
+                <tbody>
+                  <tr><td>A</td><td>Manual doctor input</td><td>Low build cost, high daily operational cost</td><td>Rejected</td></tr>
+                  <tr><td>B</td><td>Doctor pulls patient data manually</td><td>More control, but relies on doctor memory</td><td>Rejected</td></tr>
+                  <tr><td>C</td><td>Payment-triggered sync</td><td>Requires webhook and queue design, removes manual dependency</td><td>Selected</td></tr>
+                </tbody>
+              </table>
+              <h4 class="doc-heading" style="font-size:30px;margin-top:28px">Why not Option B?</h4>
+              <div class="callout">Option B (Doctor Pull) was considered seriously — it gives doctors control over when to import data. But it introduces a critical dependency: the doctor must remember to pull before the consultation. In a busy clinic with 10+ patients per day, this is unreliable. Option C eliminates the dependency entirely by tying the sync to the payment event — a moment that already has the user's full attention.</div>
+            </div>
+          </div>
+
+          <div class="portfolio-step reveal">
+            <div class="portfolio-step-marker"><span class="portfolio-step-number">04</span></div>
+            <div class="portfolio-step-content doc-section">
+              <h3 class="doc-heading">Step 04 — Proposed Solution</h3>
+              <div class="flow-strip">
+                <div class="flow-step good">Package</div><div class="flow-step good">Payment</div><div class="flow-step good">Webhook</div><div class="flow-step good">Redis Queue</div><div class="flow-step good">Doctor Profile</div>
+              </div>
+              <h4 class="doc-heading" style="font-size:30px">What actually happens</h4>
+              <div class="number-grid">
+                <div class="number-card"><h4>Patient chooses a package</h4><p>Browses consultation packages by doctor. Each package shows name, price, duration in days, and doctor profile.</p></div>
+                <div class="number-card"><h4>Payment via VNPay or MoMo</h4><p>Patient completes payment on the gateway. The gateway sends an HMAC-signed webhook back to the Backend within seconds.</p></div>
+                <div class="number-card"><h4>Backend validates &amp; queues</h4><p>Backend verifies the HMAC-SHA256 signature. If valid, it creates a PaymentTransaction record with status=success and pushes a Sync Job into Redis Queue. This takes ≤5 seconds.</p></div>
+                <div class="number-card"><h4>Sync Engine runs</h4><p>The job queries the last 30 days of MealLogs, LabReports, and ActivityLogs. It creates or updates the PatientProfile with an autofill_snapshot.</p></div>
+                <div class="number-card"><h4>Doctor gets notified</h4><p>A DoctorNotification record is created. The bell icon shows a red badge. The doctor sees: "New patient profile ready."</p></div>
+                <div class="number-card"><h4>Doctor opens profile</h4><p>The profile is pre-populated across Overview, Meal Journal, Lab Reports, and Activity tabs.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="portfolio-step reveal">
+            <div class="portfolio-step-marker"><span class="portfolio-step-number">05</span></div>
+            <div class="portfolio-step-content doc-section">
+              <h3 class="doc-heading">Step 05 — Roadmap</h3>
+              <div class="grid-4">
+                <div class="module-card"><h4>Phase 1</h4><p>Webhook, sync engine, audit log.</p></div>
+                <div class="module-card"><h4>Phase 2</h4><p>Menu library, dashboard, notification center.</p></div>
+                <div class="module-card"><h4>Phase 3</h4><p>AI summary, wearable sync, reporting.</p></div>
+                <div class="module-card"><h4>Phase 4</h4><p>Video call and insurance integration.</p></div>
+              </div>
+              <p class="doc-copy"><strong>Phase 1 rationale:</strong> The three P0 features are the minimum viable loop — without the sync working correctly, nothing else matters. Audit log is included in MVP because once doctors start editing data, you can never retrofit immutable logging later.</p>
+              <p class="doc-copy"><strong>Phase 2 rationale:</strong> Menu Library and Dashboard reduce consultation time from the doctor's side. Notification Center prevents doctors from missing new patients. These are productivity multipliers built on the stable data foundation from Phase 1.</p>
+              <p class="doc-copy"><strong>Phase 3 rationale:</strong> AI summary and wearable sync are only valuable after you have clean, structured data at scale — which Phase 1 and 2 establish.</p>
+              <p class="doc-copy"><strong>Phase 4 rationale:</strong> Video call and insurance integration expand the revenue model and complete the clinical ecosystem, but require regulatory groundwork that runs in parallel.</p>
+            </div>
+          </div>
+
+          <div class="portfolio-step reveal">
+            <div class="step-marker">
+              <div class="step-num-circle">06</div>
+            </div>
+            <div class="step-content">
+              <h2 class="content-h2">Skills Demonstrated</h2>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px;margin:32px 0;">
+
+                <div class="skill-card">
+                  <div class="skill-name">Requirements Elicitation</div>
+                  <div class="skill-proof">Interviewed 12 doctors, quantified pain at 15–20 min/consultation</div>
+                  <div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div>
+                </div>
+
+                <div class="skill-card">
+                  <div class="skill-name">Problem Framing</div>
+                  <div class="skill-proof">Clear problem statement, specific data, root cause identified</div>
+                  <div class="skill-bar"><div class="skill-bar-fill" style="width:92%"></div></div>
+                </div>
+
+                <div class="skill-card">
+                  <div class="skill-name">Alternatives Analysis</div>
+                  <div class="skill-proof">3 options A/B/C with pros/cons/risk/cost comparison table</div>
+                  <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+                </div>
+
+                <div class="skill-card">
+                  <div class="skill-name">Functional Specification</div>
+                  <div class="skill-proof">FRS: 7 modules, 25+ FRs, main/alt flows, error codes, business rules</div>
+                  <div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div>
+                </div>
+
+                <div class="skill-card">
+                  <div class="skill-name">Data Modeling</div>
+                  <div class="skill-proof">ERD: 11 PostgreSQL tables, relationships, indexes, data business rules</div>
+                  <div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div>
+                </div>
+
+                <div class="skill-card">
+                  <div class="skill-name">API Design</div>
+                  <div class="skill-proof">RESTful API table in SRS: 16 endpoints with auth, request/response</div>
+                  <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+                </div>
+
+                <div class="skill-card">
+                  <div class="skill-name">Product Roadmap</div>
+                  <div class="skill-proof">4 phases with timeframe, features and clear objectives</div>
+                  <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+                </div>
+
+                <div class="skill-card">
+                  <div class="skill-name">Metrics & Success Criteria</div>
+                  <div class="skill-proof">6 measurable KPIs with formula, target and measurement frequency</div>
+                  <div class="skill-bar"><div class="skill-bar-fill" style="width:93%"></div></div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tab-panel" id="prd">
+          <div class="blockquote reveal"><blockquote>"The Meal Clinic is a B2B Webapp for nutrition doctors. The problem it solves is brutally simple: patient data lives in the mobile app, but clinical decisions happen in the Webapp. Before this integration, bridging the gap cost every doctor 15–20 minutes of manual work per consultation — multiplied across dozens of patients per week."</blockquote></div>
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">Goals</h3>
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Goal</th><th>Metric</th><th>In practice</th></tr></thead>
+              <tbody>
+                <tr><td>G1</td><td>Eliminate manual patient profile entry</td><td>0 minutes entry</td><td>When a patient's profile opens, every field is already filled. The doctor reads, not types.</td></tr>
+                <tr><td>G2</td><td>Make sync effectively immediate</td><td>&lt;5s enqueue</td><td>By the time the doctor gets the notification and opens the Webapp, the data is already there.</td></tr>
+                <tr><td>G3</td><td>Increase profile completeness</td><td>≥90%</td><td>At least 9 out of 10 patients arriving for a consultation have meal logs, lab reports, and activity present.</td></tr>
+                <tr><td>G4</td><td>Protect existing doctor workflow</td><td>No degraded sessions</td><td>The sync infrastructure must not slow doctors who are already mid-session.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">Key Flows</h3>
+            <h4>Flow 1 — Patient buys, doctor receives</h4>
+            <table class="data-table"><thead><tr><th>Step</th><th>System action</th><th>Output</th></tr></thead><tbody>
+              <tr><td>1</td><td>Patient selects doctor package</td><td>Package detail page shows price, duration, and doctor profile.</td></tr>
+              <tr><td>2</td><td>Patient pays through VNPay or MoMo</td><td>Gateway checkout appears; patient confirms payment.</td></tr>
+              <tr><td>3</td><td>Backend validates webhook</td><td>PaymentTransaction created, Redis job enqueued, patient sees "Processing..." screen.</td></tr>
+              <tr><td>4</td><td>Sync engine collects 30-day records</td><td>Meal, lab, and activity data are assembled into a snapshot.</td></tr>
+              <tr><td>5</td><td>Webapp patient profile is created</td><td>Doctor list gains a new active patient.</td></tr>
+              <tr><td>6</td><td>Notification is created</td><td>Doctor bell badge updates with "New patient profile ready."</td></tr>
+            </tbody></table>
+            <h4>Flow 2 — Doctor views and edits profile</h4>
+            <p class="doc-copy">Doctor Login → patient list with only active-package patients → open profile with four autofilled tabs → click Edit → change a field → click Save → system writes the new value and writes one immutable audit log row.</p>
+            <h4>Flow 3 — Doctor builds a diet template</h4>
+            <p class="doc-copy">Dashboard → Tab "Thực đơn" → click "Thêm thực đơn" → blank 3-day template → set name, target kcal, duration, goal → food library popup → search "ức gà" → inspect calories, protein, fat, carbs, serving size → add to Day 1 Breakfast → save template → select patient → Apply → system writes menu_template_applications snapshot without overwriting the care plan.</p>
+          </div>
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">Operational Checklist</h3>
+            <div class="checkbox-list">
+              <div class="check-row"><span class="fake-check"></span>API documentation updated</div>
+              <div class="check-row"><span class="fake-check"></span>Support team trained on purchase flow</div>
+              <div class="check-row"><span class="fake-check"></span>Analytics measuring sync success rate</div>
+              <div class="check-row"><span class="fake-check"></span>Feature flag: sync on/off per doctor</div>
+              <div class="check-row"><span class="fake-check"></span>Rollback plan: disable webhook endpoint, restore manual input</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tab-panel" id="srs">
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">System Context</h3>
+            <div class="bridge">
+              <div class="module-card"><h4>What Mobile App provides</h4><p>Raw tracking data: meals with food items and calculated macros, lab report files on S3, activity logs from HealthKit/Google Fit, and payment initiation via VNPay/MoMo.</p></div>
+              <div class="bridge-center">Webhook + Sync Engine →</div>
+              <div class="module-card"><h4>What Webapp consumes</h4><p>Structured patient profiles with autofill snapshots, audit logs for every edit, diet template library, doctor notifications, and KPI dashboard data.</p></div>
+            </div>
+          </div>
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">Functional Requirements</h3>
+            <div class="callout">These four requirements define the data foundation. FR-001 and FR-003 are tightly coupled — logging a meal without calculating macros would produce useless autofill data. FR-002 establishes S3 as the file store with a 10MB ceiling enforced at the API layer, not just the UI. FR-004 ensures activity data from wearables reaches the profile even if the patient doesn't manually log.</div>
+            <div class="fr-list">
+              <div class="fr-item"><div class="fr-id">FR-001</div><div><strong>Log meals</strong><p>Patient can create meal logs containing food items, serving sizes, timestamps, and notes.</p></div></div>
+              <div class="fr-item"><div class="fr-id">FR-002</div><div><strong>Upload lab reports</strong><p>Patient can upload PDF, JPG, or PNG lab files to S3 with a hard 10MB API limit.</p></div></div>
+              <div class="fr-item"><div class="fr-id">FR-003</div><div><strong>Calculate macros</strong><p>System calculates calories, protein, fat, and carbs for each meal log.</p></div></div>
+              <div class="fr-item"><div class="fr-id">FR-004</div><div><strong>Import activity</strong><p>System accepts wearable activity logs from HealthKit or Google Fit sources.</p></div></div>
+            </div>
+            <div class="callout">FR-007 (HMAC validation) is the security gate for the entire system. If this fails, a malicious actor could trigger sync jobs for arbitrary patients. The webhook must be rejected silently with a 200 OK response to avoid gateway retries but logged as a security event.</div>
+            <div class="fr-item"><div class="fr-id">FR-007</div><div><strong>Validate payment webhook</strong><p>Backend verifies HMAC-SHA256 signature before accepting payment success.</p></div></div>
+            <div class="callout">The Sync Engine is stateless by design — it reads from Mobile data sources and writes to Webapp tables, with no shared state. FR-008's 5-second SLA covers only the enqueue time, not job completion. FR-010's retry logic uses exponential-friendly 60-second intervals stored in sync_retry_count on payment_transactions.</div>
+            <div class="fr-list">
+              <div class="fr-item"><div class="fr-id">FR-008</div><div><strong>Trigger Sync Job ≤5s</strong><p>Successful payment creates a Redis queue job within five seconds.</p></div></div>
+              <div class="fr-item"><div class="fr-id">FR-010</div><div><strong>Retry sync failures</strong><p>System retries failed sync jobs up to three times using 60-second intervals.</p></div></div>
+            </div>
+            <div class="callout">FR-015 (audit log) is the most consequential requirement in the entire spec. Patient health data edited by a clinician must have an immutable chain of custody. The table is append-only at the database role level — no application-level DELETE permission exists.</div>
+            <div class="fr-item"><div class="fr-id">FR-015</div><div><strong>Create AuditLog</strong><p>Every profile edit records doctor, field, old value, new value, and timestamp.</p></div></div>
+            <div class="callout">FR-026 and FR-027 were added in v3.2.3 after cross-review revealed the notification badge would be permanently stuck if mark-read and unread-count endpoints weren't specified. These two endpoints are the last piece of the notification UX loop.</div>
+            <div class="fr-list">
+              <div class="fr-item"><div class="fr-id">FR-026</div><div><strong>Mark notification read</strong><p>Doctor can mark one or all notifications as read.</p></div></div>
+              <div class="fr-item"><div class="fr-id">FR-027</div><div><strong>Unread count endpoint</strong><p>Webapp can request current unread notification count for the bell badge.</p></div></div>
+            </div>
+            <div class="callout">FR-020 (file upload + scan) creates a dependency on an OCR/extraction service. Scanned food items are added to food_items with source=scanned and is_verified=false. They appear in the doctor's library but cannot be used in official templates until the doctor confirms them.</div>
+            <div class="fr-item"><div class="fr-id">FR-020</div><div><strong>Upload and scan menu</strong><p>Doctor can upload diet menu files for OCR extraction into draft template items.</p></div></div>
+          </div>
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">FR — NFR Traceability (key links)</h3>
+            <table class="data-table"><thead><tr><th>FR ID</th><th>Requirement name</th><th>Related NFRs</th><th>Reason</th></tr></thead><tbody>
+              <tr><td>FR-008</td><td>Trigger Sync Job ≤5s</td><td>NFR-001, NFR-014, NFR-016</td><td>Core SLA, queue scaling, logging</td></tr>
+              <tr><td>FR-007</td><td>HMAC webhook validation</td><td>NFR-006</td><td>Security gate for entire sync flow</td></tr>
+              <tr><td>FR-015</td><td>Create AuditLog</td><td>NFR-009, NFR-016</td><td>Immutability, full logging</td></tr>
+              <tr><td>FR-001</td><td>Log meals</td><td>NFR-002, NFR-005, NFR-007</td><td>Performance, JWT auth, data encryption</td></tr>
+              <tr><td>FR-002</td><td>Upload lab reports</td><td>NFR-003, NFR-006, NFR-012</td><td>File size limits, scanning, object storage</td></tr>
+              <tr><td>FR-010</td><td>Retry sync failures</td><td>NFR-014, NFR-016</td><td>Queue resilience and observability</td></tr>
+              <tr><td>FR-026</td><td>Mark read</td><td>NFR-002, NFR-011</td><td>Fast badge state, accessible feedback</td></tr>
+              <tr><td>FR-027</td><td>Unread count</td><td>NFR-002</td><td>Lightweight polling performance</td></tr>
+              <tr><td>FR-020</td><td>Upload and scan menu</td><td>NFR-003, NFR-012</td><td>Upload limits and OCR storage dependency</td></tr>
+              <tr><td>FR-004</td><td>Import activity</td><td>NFR-005, NFR-007</td><td>Authorized source ingestion and encryption</td></tr>
+            </tbody></table>
+          </div>
+          <h2 class="content-h2" style="margin-top:56px;">Non-Functional Requirements</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px;margin:32px 0;">
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-001 Performance</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Webhook enqueue</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≤ 5s</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-002 Performance</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">API response P99</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≤ 500ms</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-003 Performance</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Webapp FCP P95</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≤ 3s</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-004 Performance</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Concurrent users</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">1,000 simultaneous</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-005 Security</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">JWT access token</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">15 min · Refresh 7 days</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-006 Security</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Webhook validation</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">HMAC-SHA256</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-007 Security</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Data encryption</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">AES-256 · TLS 1.3</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-009 Security</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Audit log</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">Cannot be edited or deleted</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-010 Reliability</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Uptime</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≥ 99.9% · &lt;8.7h/year</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-011 Reliability</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">RTO / RPO</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≤ 4h / ≤ 1h</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-012 Reliability</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Database backup</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">Every 24h · Retain 30 days</div>
+            </div>
+            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-015 Maintainability</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Unit test coverage</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≥ 80% (Sync Engine)</div>
+            </div>
+          </div>
+
+          <h2 class="content-h2" style="margin-top:56px;">API Endpoints</h2>
+          <div style="margin:32px 0;">
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/tracking/meals</span><span style="font-size:12px;color:#6b6960;">Log a meal with food items</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/tracking/labs</span><span style="font-size:12px;color:#6b6960;">Upload lab report (multipart)</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webhooks/payment</span><span style="font-size:12px;color:#6b6960;">Receive payment gateway webhook</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/patients</span><span style="font-size:12px;color:#6b6960;">List patients with active package</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/patients/:id</span><span style="font-size:12px;color:#6b6960;">Get autofilled patient profile</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(240,168,50,0.1);color:#f0a832;">PUT</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/patients/:id</span><span style="font-size:12px;color:#6b6960;">Edit patient profile field</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates</span><span style="font-size:12px;color:#6b6960;">List diet templates from library</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates</span><span style="font-size:12px;color:#6b6960;">Create new diet template</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(240,168,50,0.1);color:#f0a832;">PUT</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates/:id</span><span style="font-size:12px;color:#6b6960;">Update existing template</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates/upload</span><span style="font-size:12px;color:#6b6960;">Upload file & scan food items</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates/:id/apply</span><span style="font-size:12px;color:#6b6960;">Apply template to patient</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/dashboard/kpi</span><span style="font-size:12px;color:#6b6960;">Get KPI dashboard data</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/notifications</span><span style="font-size:12px;color:#6b6960;">List notifications (paginated)</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(155,141,232,0.1);color:#9b8de8;">PATCH</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/notifications/:id/read</span><span style="font-size:12px;color:#6b6960;">Mark single notification as read</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(155,141,232,0.1);color:#9b8de8;">PATCH</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/notifications/read-all</span><span style="font-size:12px;color:#6b6960;">Mark all notifications as read</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/notifications/unread-count</span><span style="font-size:12px;color:#6b6960;">Get unread count for badge</span></div>
+          </div>
+        </article>
+
+        <article class="tab-panel" id="frs">
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">Module Relationship Diagram</h3>
+            <pre class="diagram"><span class="green">[Module A: Tracking]</span> ──────┐
+<span class="amber">[Module B: Payment]</span>  ───► <span class="teal">[Module C: Sync Engine]</span> ───► <span class="coral">[Module D: Doctor Portal]</span>
+                                                              │
+                                                    ┌─────────┴─────────┐
+                                               <span class="purple">[Module E]</span>         <span class="green">[Module F + G]</span>
+                                             Menu Library       Dashboard + Notifs</pre>
+            <div class="grid-4">
+              <div class="module-card"><h4>Module A</h4><p>Tracking inputs: meals, lab reports, activity logs.</p></div>
+              <div class="module-card"><h4>Module B</h4><p>Payment packages and gateway webhooks.</p></div>
+              <div class="module-card"><h4>Module C</h4><p>Stateless sync jobs and retry handling.</p></div>
+              <div class="module-card"><h4>Module D</h4><p>Doctor portal profile view and editing.</p></div>
+            </div>
+          </div>
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">Per-module Deep Dives</h3>
+            <h4>Module A — Error handling detail</h4>
+            <table class="data-table"><thead><tr><th>Error</th><th>Condition</th><th>Message</th><th>Behavior</th></tr></thead><tbody>
+              <tr><td>ER-A-001</td><td>food_items is empty</td><td>Please add at least 1 food item</td><td>Blocks save, highlights field</td></tr>
+              <tr><td>ER-A-002 / ER-A-003</td><td>File &gt;10MB or wrong format</td><td>Only PDF, JPG, PNG accepted / File exceeds 10MB</td><td>Upload rejected</td></tr>
+            </tbody></table>
+            <h4>Module B — Payment flow narrated</h4>
+            <p class="doc-copy">Patient selects package and doctor → taps Buy → chooses gateway → completes payment on gateway UI → gateway posts webhook → Backend verifies HMAC → creates PaymentTransaction(status=success) → triggers Module C. Failure path: if webhook times out or payment declined, status stays failed, no sync is triggered, and the patient sees an error message.</p>
+            <h4>Module C — Sync failure path</h4>
+            <p class="doc-copy">Sync Job fails on attempt 1 → wait 60 seconds → attempt 2 → if fails again → wait 60 seconds → attempt 3 → if fails → set sync_status=failed, sync_retry_count=3 → system fires Admin alert. Doctor still gets notified but sees "Profile sync failed — contact support."</p>
+            <h4>Module E — Template lifecycle</h4>
+            <div class="grid-4">
+              <div class="module-card"><h4>Draft (new)</h4><p>Just created, is_draft=true, no meals added yet.</p></div>
+              <div class="module-card"><h4>Draft (in progress)</h4><p>Doctor adds food items, adjusts days and kcal.</p></div>
+              <div class="module-card"><h4>Draft (uploaded)</h4><p>source=uploaded; OCR extracted items remain unverified.</p></div>
+              <div class="module-card"><h4>Saved</h4><p>is_draft=false; template appears in library and can be applied.</p></div>
+            </div>
+            <h4>Module G — Notification deep-link routing</h4>
+            <p class="doc-copy">When a doctor taps a notification, the Webapp uses entity_type to know where to navigate. entity_type=patient_profile + entity_id=&lt;uuid&gt; routes to /patients/&lt;uuid&gt;. entity_type=appointment routes to calendar. entity_type=alert routes to the alert detail view.</p>
+          </div>
+          <h2 class="content-h2" style="margin-top:56px;">Role Matrix</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Function</th><th>Patient (Mobile)</th><th>Doctor (Webapp)</th><th>Admin</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Track meals / activity</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td></tr>
+              <tr><td>Upload lab reports</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td></tr>
+              <tr><td>Buy consultation package</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td></tr>
+              <tr><td>View patient profiles</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td></tr>
+              <tr><td>Edit patient profiles</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td></tr>
+              <tr><td>Manage menu library</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td></tr>
+              <tr><td>View KPI Dashboard</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td></tr>
+              <tr><td>Receive notifications</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td></tr>
+              <tr><td>Account management</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#6b6960;">✗</td><td style="font-family:'DM Mono',monospace;color:#b8e04a;">✓</td></tr>
+            </tbody>
+          </table>
+
+          <h2 class="content-h2" style="margin-top:56px;">Key Business Rules</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Rule ID</th><th>Module</th><th>Rule</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>BR-A-001</code></td><td>Tracking</td><td>Calories auto = sum(food_items.calories × serving_size)</td></tr>
+              <tr><td><code>BR-B-001</code></td><td>Payment</td><td>1 Patient can have only 1 active package per Doctor at any time</td></tr>
+              <tr><td><code>BR-B-002</code></td><td>Payment</td><td>Webhook must have HMAC signature validated before processing</td></tr>
+              <tr><td><code>BR-C-001</code></td><td>Sync</td><td>Only sync data from 30 days before purchase date</td></tr>
+              <tr><td><code>BR-C-002</code></td><td>Sync</td><td>Retry max 3 times at 60-second intervals</td></tr>
+              <tr><td><code>BR-C-003</code></td><td>Sync</td><td>Sync must complete within 5s of webhook receipt</td></tr>
+              <tr><td><code>BR-D-001</code></td><td>Doctor Portal</td><td>Every edit creates 1 immutable audit log record</td></tr>
+              <tr><td><code>BR-D-002</code></td><td>Doctor Portal</td><td>Doctor can only edit patients with an active package</td></tr>
+              <tr><td><code>BR-E-001</code></td><td>Menu Library</td><td>Food items added are copies from library; originals unchanged</td></tr>
+              <tr><td><code>BR-E-003</code></td><td>Menu Library</td><td>File-uploaded templates stay in draft until Doctor saves officially</td></tr>
+              <tr><td><code>BR-E-006</code></td><td>Menu Library</td><td>Applying a template only logs the action; does not overwrite care plan</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tab-panel" id="erd">
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">Why this schema design</h3>
+            <div class="grid-3">
+              <div class="entity-card"><h4>Why UUID everywhere?</h4><p>UUIDs allow IDs to be generated client-side or across distributed services without coordination. They also make the audit log tamper-evident: a sequential integer ID could be guessed and forged, a UUID cannot.</p></div>
+              <div class="entity-card"><h4>Why JSONB for food_items and macros?</h4><p>Meal composition is variable. A breakfast could have 2 items or 12. JSONB avoids a separate meal_log_items join table for the read path while remaining queryable with PostgreSQL JSONB operators.</p></div>
+              <div class="entity-card"><h4>Why autofill_snapshot as JSONB?</h4><p>The snapshot freezes tracking data at the exact moment of sync. If the patient logs more meals later, the doctor still sees what existed at purchase time.</p></div>
+            </div>
+          </div>
+          <div class="doc-section reveal">
+            <h2 class="content-h2">Entity Definitions</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;margin:32px 0;">
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">users</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">phone</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR UK NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">full_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">email</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR UK NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">role</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM patient/doctor/admin</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">is_active</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">BOOLEAN DEFAULT true</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">meal_logs</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">meal_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM breakfast/lunch/dinner</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">food_items</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">JSONB [{name,qty,cal}]</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">total_calories</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">DECIMAL(8,2) ≥ 0</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">log_time</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TIMESTAMP ≤ now()</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">lab_reports</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">report_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM blood/urine/other</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">file_url</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT (S3 URL)</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">file_size_kb</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT ≤ 10240</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">report_date</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">DATE ≤ today</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">activity_logs</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">activity_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR walking/running/gym</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">steps</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT NULLABLE ≥ 0</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">duration_min</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT NULLABLE &gt; 0</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">calories_burned</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">DECIMAL(7,2) NULLABLE</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">consultation_packages</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">price</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">DECIMAL(12,2) &gt; 0 VNĐ</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">duration_days</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT &gt; 0</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">is_active</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">BOOLEAN DEFAULT true</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">payment_transactions</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">package_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → consultation_packages.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM pending/success/failed</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">sync_status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM pending/success/failed</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">sync_retry_count</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT DEFAULT 0 ≤ 3</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">patient_profiles</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">transaction_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → payment_transactions.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">autofill_snapshot</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">JSONB</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">profile_status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM active/paused/completed</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">profile_audit_logs</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">profile_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → patient_profiles.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">field_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">old_value</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">new_value</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT NOT NULL</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">doctor_profiles</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id UNIQUE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">specialty</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">license_no</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR UNIQUE NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">clinic_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">bio</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT NULLABLE</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">doctor_notifications</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM message/appointment/alert</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">content</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">is_read</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">BOOLEAN DEFAULT false</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">entity_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NULLABLE</span></div>
+                </div>
+              </div>
+
+              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">menu_template_applications</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
+                </div>
+                <div style="padding:4px 0;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">template_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → menu_templates.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">patient_profile_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → patient_profiles.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">applied_snapshot</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">JSONB</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">applied_at</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TIMESTAMP DEFAULT now()</span></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">Critical constraints</h3>
+            <div class="grid-2">
+              <div class="nfr-card purple"><h4>profile_audit_logs is INSERT-only</h4><p>doctor_id, field_name, old_value, new_value, and edited_at are captured. No UPDATE or DELETE is permitted at the database role level. Even Admin cannot delete audit records.</p></div>
+              <div class="nfr-card purple"><h4>sync_retry_count ceiling</h4><p>At 3 retries and sync_status=failed, an Admin alert fires. Payment was successful, so the doctor must be able to manually trigger re-sync.</p></div>
+              <div class="nfr-card purple"><h4>log_time cannot be in the future</h4><p>Meal logs with log_time &gt; now() are rejected at the API layer. Future meal plans are separate from meal_logs.</p></div>
+              <div class="nfr-card purple"><h4>doctor_profiles is 1:1 with users</h4><p>The user_id foreign key is UNIQUE. license_no is also UNIQUE, while specialty, clinic_name, and bio live on the profile.</p></div>
+            </div>
+          </div>
+          <div class="doc-section reveal">
+            <h3 class="doc-heading">How a payment creates a profile</h3>
+            <div class="number-grid">
+              <div class="number-card"><h4>Webhook arrives</h4><p>Patient POSTs to /api/v1/webhooks/payment with HMAC signature.</p></div>
+              <div class="number-card"><h4>Signature validated</h4><p>Backend validates against BR-B-002 and rejects invalid requests.</p></div>
+              <div class="number-card"><h4>Transaction written</h4><p>payment_transactions row has status=success, sync_status=pending, sync_retry_count=0.</p></div>
+              <div class="number-card"><h4>Job queued</h4><p>Redis receives transaction_id for asynchronous sync work.</p></div>
+              <div class="number-card"><h4>Meal logs read</h4><p>Sync reads meal_logs where user_id=X and log_time is within the last 30 days.</p></div>
+              <div class="number-card"><h4>Other logs read</h4><p>Sync reads lab_reports and activity_logs for the same window.</p></div>
+              <div class="number-card"><h4>Profile created</h4><p>patient_profiles receives user_id, doctor_id, transaction_id, autofill_snapshot, synced_at=now().</p></div>
+              <div class="number-card"><h4>Doctor notified</h4><p>doctor_notifications stores type=message, content="New patient profile ready", entity_type=patient_profile, entity_id=&lt;profile_uuid&gt;.</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer style="padding:80px 48px;border-top:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:flex-end;">
+    <div>
+      <div style="font-size:48px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#f0ede4;">The Meal<br>Clinic</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;margin-top:8px;">BA/PO Portfolio · HealthTech SaaS</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">v3.2 · 30 April 2026</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;margin-top:8px;">PRD · SRS · FRS · ERD</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#b8e04a;margin-top:8px;">Built with precision.</div>
+    </div>
+  </footer>
+
+  <script>
+    const cursor = document.querySelector('.cursor');
+    const cursorDot = document.querySelector('.cursor-dot');
+    window.addEventListener('pointermove', (event) => {
+      if (!cursor || !cursorDot) return;
+      cursor.style.left = `${event.clientX}px`;
+      cursor.style.top = `${event.clientY}px`;
+      cursorDot.style.left = `${event.clientX}px`;
+      cursorDot.style.top = `${event.clientY}px`;
+    });
+    document.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('mouseenter', () => cursor?.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursor?.classList.remove('active'));
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        if (entry.target.classList.contains('skill-card')) {
+          entry.target.classList.add('in-view');
+        } else {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    document.querySelectorAll('.skill-card').forEach(el => revealObserver.observe(el));
+
+    const chapterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        document.querySelectorAll('.journey-dot').forEach((dot) => {
+          dot.classList.toggle('active', dot.dataset.dot === id);
+        });
+      });
+    }, { threshold: 0.42 });
+    document.querySelectorAll('.chapter-section').forEach((section) => chapterObserver.observe(section));
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || 0;
+      document.documentElement.style.setProperty('--scroll-shift', `${Math.round(y * 0.05)}px`);
+      document.querySelector('.ecg-bg')?.style.setProperty('transform', `translateY(${Math.min(y * 0.018, 80)}px)`);
+    }, { passive: true });
+
+    document.querySelectorAll('.tab-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const tab = button.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.toggle('active', btn === button));
+        document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.toggle('active', panel.id === tab));
+      });
+    });
+  </script>
+</body>
+</html>
