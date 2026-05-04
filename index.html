@@ -240,11 +240,12 @@
     .credential-strip .pill {
       display: inline-flex;
       padding: 5px 14px;
-      border: 1px solid rgba(240,237,228,0.12);
+      border: 1px solid rgba(18,63,51,0.18);
       border-radius: 100px;
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--muted);
+      background: rgba(255,255,255,0.72);
       margin: 4px 4px;
     }
     .timeline { display: grid; gap: 14px; max-width: 880px; }
@@ -485,10 +486,26 @@
     .nfr-card.purple { border-color: rgba(140,123,232,.18); background: rgba(140,123,232,.06); }
     .module-card h4, .entity-card h4, .nfr-card h4 { margin: 0 0 10px; font-size: 17px; }
     .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px; margin-top: 18px; }
+
+    /* Step 02 and Step 06 layout classes */
+    .step-marker { display: flex; flex-direction: column; align-items: center; width: 72px; flex-shrink: 0; }
+    .step-num-circle {
+      width: 48px; height: 48px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(31,163,122,0.24); border-radius: 100px;
+      background: var(--surface); color: var(--green);
+      font-family: var(--font-mono); font-size: 12px;
+      box-shadow: var(--shadow-card); position: relative; z-index: 1;
+    }
+    .step-line { flex: 1; width: 1px; background: rgba(31,163,122,0.18); margin-top: 8px; }
+    .step-content { flex: 1; min-width: 0; padding-bottom: 64px; }
+    .content-h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: 0; margin: 0 0 18px; line-height: 1.05; }
+    .prose { color: var(--muted); line-height: 1.72; max-width: 900px; margin: 0 0 16px; }
+    .stat-num { font-size: 38px; font-weight: 800; color: var(--green); letter-spacing: 0; line-height: 1; margin-bottom: 8px; }
     .skill-card { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-card); }
     .skill-name { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
     .skill-proof { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 16px; }
-    .skill-bar { height: 2px; background: rgba(240,237,228,0.08); overflow: hidden; transform-origin: left; border-radius: 999px; }
+    .skill-bar { height: 2px; background: rgba(18,63,51,0.12); overflow: hidden; transform-origin: left; border-radius: 999px; }
     .skill-bar-fill { display: block; height: 100%; background: var(--accent-green); transform: scaleX(0); transform-origin: left; transition: transform 0.8s ease; }
     .skill-card.in-view .skill-bar-fill { transform: scaleX(1); }
     .role-ok { color: #b8e04a; font-family: var(--font-mono); font-weight: 700; }
@@ -513,9 +530,9 @@
     .entity-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; background: rgba(155,141,232,0.08); border-bottom: 1px solid var(--card-border); }
     .entity-name { font-family: var(--font-mono); color: #9b8de8; font-size: 13px; }
     .entity-pk { font-family: var(--font-mono); color: var(--muted); font-size: 10px; white-space: nowrap; }
-    .entity-field { display: flex; justify-content: space-between; gap: 12px; padding: 6px 20px; border-bottom: 1px solid rgba(240,237,228,0.03); }
+    .entity-field { display: flex; justify-content: space-between; gap: 12px; padding: 6px 20px; border-bottom: 1px solid var(--line); }
     .entity-field:last-child { border-bottom: 0; }
-    .field-name { font-family: var(--font-mono); font-size: 11px; color: rgba(240,237,228,0.75); overflow-wrap: anywhere; }
+    .field-name { font-family: var(--font-mono); font-size: 11px; color: var(--forest); overflow-wrap: anywhere; }
     .field-name.field-pk { color: #f0a832; }
     .field-name.field-fk { color: #9b8de8; }
     .field-type { font-family: var(--font-mono); font-size: 11px; color: var(--muted); line-height: 1.45; text-align: right; }
@@ -696,21 +713,21 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:24px;">
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Product Optimization</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Feature Prioritization</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">User Research</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Roadmap Planning</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Stakeholder Management</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Cross-functional Collaboration</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">A/B Testing</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">User Behavior Analysis</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">KPI Tracking</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Power BI</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">Excel</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">PRD</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">SRS</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FRS</span>
-          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(240,237,228,0.12);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ERD</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">Product Optimization</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">Feature Prioritization</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">User Research</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">Roadmap Planning</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">Stakeholder Management</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">Cross-functional Collaboration</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">A/B Testing</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">User Behavior Analysis</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">KPI Tracking</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">Power BI</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">Excel</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">PRD</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">SRS</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">FRS</span>
+          <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">ERD</span>
         </div>
 
         <div class="timeline reveal">
@@ -797,13 +814,10 @@
           </div>
 
           <div class="portfolio-step reveal">
-            <div class="step-marker">
-              <div class="step-num-circle">02</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-content">
-              <h2 class="content-h2">Background & Context</h2>
-              <p class="prose">The Meal Clinic is a B2B Webapp for nutrition doctors. The Meal Mobile App is a B2C tracking tool for patients. The goal: a one-way data bridge, Mobile → Webapp, triggered automatically at the moment of highest intent — when the patient pays for a consultation package.</p>
+            <div class="portfolio-step-marker"><span class="portfolio-step-number">02</span></div>
+            <div class="portfolio-step-content doc-section">
+              <h3 class="doc-heading">Step 02 — Background &amp; Context</h3>
+              <p class="doc-copy">The Meal Clinic is a B2B Webapp for nutrition doctors. The Meal Mobile App is a B2C tracking tool for patients. The goal: a one-way data bridge, Mobile → Webapp, triggered automatically at the moment of highest intent — when the patient pays for a consultation package.</p>
 
               <table class="data-table" style="margin:32px 0;">
                 <thead>
@@ -812,26 +826,29 @@
                 <tbody>
                   <tr><td>Patient (Mobile)</td><td>Easy tracking + buying consultation packages</td><td>Unsure if data reaches the doctor</td><td>Daily</td></tr>
                   <tr><td>Doctor (Webapp)</td><td>Complete data to advise accurately from session 1</td><td>Wastes too much time on manual aggregation</td><td>Daily</td></tr>
-                  <tr><td>Admin</td><td>Account & system management</td><td>Lacks sync status monitoring tools</td><td>Weekly</td></tr>
+                  <tr><td>Admin</td><td>Account &amp; system management</td><td>Lacks sync status monitoring tools</td><td>Weekly</td></tr>
                 </tbody>
               </table>
 
-              <div class="stat-row">
-                <div class="stat-block">
-                  <div class="stat-num">&gt;95%</div>
+              <div class="grid-3" style="margin:28px 0;">
+                <div class="stat-block" style="--w:95%">
+                  <div class="stat-value">&gt;95%</div>
                   <div class="stat-label">Doctors entering profiles manually</div>
+                  <div class="stat-bar"><span></span></div>
                 </div>
-                <div class="stat-block">
-                  <div class="stat-num">100%</div>
+                <div class="stat-block" style="--w:100%">
+                  <div class="stat-value">100%</div>
                   <div class="stat-label">Want autofill (12/12 surveyed)</div>
+                  <div class="stat-bar"><span></span></div>
                 </div>
-                <div class="stat-block">
-                  <div class="stat-num">~68%</div>
+                <div class="stat-block" style="--w:68%">
+                  <div class="stat-value">~68%</div>
                   <div class="stat-label">Patients tracked &gt;7 days pre-consult</div>
+                  <div class="stat-bar"><span></span></div>
                 </div>
               </div>
 
-              <p class="prose" style="margin-top:32px;">
+              <p class="doc-copy">
                 <strong>Tech stack:</strong> React (Webapp) · Node.js (Backend) · PostgreSQL · Redis · AWS S3
               </p>
             </div>
@@ -891,11 +908,9 @@
           </div>
 
           <div class="portfolio-step reveal">
-            <div class="step-marker">
-              <div class="step-num-circle">06</div>
-            </div>
-            <div class="step-content">
-              <h2 class="content-h2">Skills Demonstrated</h2>
+            <div class="portfolio-step-marker"><span class="portfolio-step-number">06</span></div>
+            <div class="portfolio-step-content doc-section">
+              <h3 class="doc-heading">Skills Demonstrated</h3>
               <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px;margin:32px 0;">
 
                 <div class="skill-card">
@@ -1044,87 +1059,87 @@
             </tbody></table>
           </div>
           <h2 class="content-h2" style="margin-top:56px;">Non-Functional Requirements</h2>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px;margin:32px 0;">
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-001 Performance</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Webhook enqueue</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≤ 5s</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:32px 0;">
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-001 Performance</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Webhook enqueue</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">≤ 5s</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-002 Performance</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">API response P99</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≤ 500ms</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-002 Performance</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">API response P99</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">≤ 500ms</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-003 Performance</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Webapp FCP P95</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≤ 3s</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-003 Performance</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Webapp FCP P95</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">≤ 3s</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-004 Performance</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Concurrent users</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">1,000 simultaneous</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-004 Performance</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Concurrent users</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">1,000 simultaneous</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-005 Security</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">JWT access token</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">15 min · Refresh 7 days</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-005 Security</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">JWT access token</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">15 min · Refresh 7 days</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-006 Security</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Webhook validation</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">HMAC-SHA256</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-006 Security</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Webhook validation</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">HMAC-SHA256</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-007 Security</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Data encryption</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">AES-256 · TLS 1.3</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-007 Security</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Data encryption</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">AES-256 · TLS 1.3</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-009 Security</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Audit log</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">Cannot be edited or deleted</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-009 Security</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Audit log</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">Cannot be edited or deleted</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-010 Reliability</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Uptime</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≥ 99.9% · &lt;8.7h/year</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-010 Reliability</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Uptime</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">≥ 99.9% · &lt;8.7h/year</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-011 Reliability</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">RTO / RPO</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≤ 4h / ≤ 1h</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-011 Reliability</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">RTO / RPO</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">≤ 4h / ≤ 1h</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-012 Reliability</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Database backup</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">Every 24h · Retain 30 days</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-012 Reliability</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Database backup</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">Every 24h · Retain 30 days</div>
             </div>
-            <div style="background:rgba(62,207,178,0.04);border:1px solid rgba(62,207,178,0.1);padding:20px;">
-              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#3ecfb2;margin-bottom:8px;">NFR-015 Maintainability</div>
-              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#f0ede4;">Unit test coverage</div>
-              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#3ecfb2;">≥ 80% (Sync Engine)</div>
+            <div style="background:rgba(255,255,255,.76);border:1px solid rgba(40,183,162,0.2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'DM Mono',monospace;font-size:10px;color:#28b7a2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">NFR-015 Maintainability</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;color:var(--forest);">Unit test coverage</div>
+              <div style="font-family:'DM Mono',monospace;font-size:13px;color:#28b7a2;">≥ 80% (Sync Engine)</div>
             </div>
           </div>
 
           <h2 class="content-h2" style="margin-top:56px;">API Endpoints</h2>
-          <div style="margin:32px 0;">
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/tracking/meals</span><span style="font-size:12px;color:#6b6960;">Log a meal with food items</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/tracking/labs</span><span style="font-size:12px;color:#6b6960;">Upload lab report (multipart)</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webhooks/payment</span><span style="font-size:12px;color:#6b6960;">Receive payment gateway webhook</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/patients</span><span style="font-size:12px;color:#6b6960;">List patients with active package</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/patients/:id</span><span style="font-size:12px;color:#6b6960;">Get autofilled patient profile</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(240,168,50,0.1);color:#f0a832;">PUT</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/patients/:id</span><span style="font-size:12px;color:#6b6960;">Edit patient profile field</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates</span><span style="font-size:12px;color:#6b6960;">List diet templates from library</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates</span><span style="font-size:12px;color:#6b6960;">Create new diet template</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(240,168,50,0.1);color:#f0a832;">PUT</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates/:id</span><span style="font-size:12px;color:#6b6960;">Update existing template</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates/upload</span><span style="font-size:12px;color:#6b6960;">Upload file & scan food items</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(184,224,74,0.1);color:#b8e04a;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/menu-templates/:id/apply</span><span style="font-size:12px;color:#6b6960;">Apply template to patient</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/dashboard/kpi</span><span style="font-size:12px;color:#6b6960;">Get KPI dashboard data</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/notifications</span><span style="font-size:12px;color:#6b6960;">List notifications (paginated)</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(155,141,232,0.1);color:#9b8de8;">PATCH</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/notifications/:id/read</span><span style="font-size:12px;color:#6b6960;">Mark single notification as read</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid rgba(240,237,228,0.04);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(155,141,232,0.1);color:#9b8de8;">PATCH</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/notifications/read-all</span><span style="font-size:12px;color:#6b6960;">Mark all notifications as read</span></div>
-            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(62,207,178,0.1);color:#3ecfb2;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#f0ede4;flex:1;">/api/v1/webapp/notifications/unread-count</span><span style="font-size:12px;color:#6b6960;">Get unread count for badge</span></div>
+          <div style="margin:32px 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.76);box-shadow:var(--shadow-card);">
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(40,183,162,0.12);color:#28b7a2;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/tracking/meals</span><span style="font-size:12px;color:var(--muted);">Log a meal with food items</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(40,183,162,0.12);color:#28b7a2;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/tracking/labs</span><span style="font-size:12px;color:var(--muted);">Upload lab report (multipart)</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(40,183,162,0.12);color:#28b7a2;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webhooks/payment</span><span style="font-size:12px;color:var(--muted);">Receive payment gateway webhook</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(31,163,122,0.12);color:#1fa37a;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/patients</span><span style="font-size:12px;color:var(--muted);">List patients with active package</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(31,163,122,0.12);color:#1fa37a;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/patients/:id</span><span style="font-size:12px;color:var(--muted);">Get autofilled patient profile</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(214,154,45,0.12);color:#d69a2d;">PUT</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/patients/:id</span><span style="font-size:12px;color:var(--muted);">Edit patient profile field</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(31,163,122,0.12);color:#1fa37a;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/menu-templates</span><span style="font-size:12px;color:var(--muted);">List diet templates from library</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(40,183,162,0.12);color:#28b7a2;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/menu-templates</span><span style="font-size:12px;color:var(--muted);">Create new diet template</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(214,154,45,0.12);color:#d69a2d;">PUT</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/menu-templates/:id</span><span style="font-size:12px;color:var(--muted);">Update existing template</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(40,183,162,0.12);color:#28b7a2;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/menu-templates/upload</span><span style="font-size:12px;color:var(--muted);">Upload file &amp; scan food items</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(40,183,162,0.12);color:#28b7a2;">POST</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/menu-templates/:id/apply</span><span style="font-size:12px;color:var(--muted);">Apply template to patient</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(31,163,122,0.12);color:#1fa37a;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/dashboard/kpi</span><span style="font-size:12px;color:var(--muted);">Get KPI dashboard data</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(31,163,122,0.12);color:#1fa37a;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/notifications</span><span style="font-size:12px;color:var(--muted);">List notifications (paginated)</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(140,123,232,0.12);color:#8c7be8;">PATCH</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/notifications/:id/read</span><span style="font-size:12px;color:var(--muted);">Mark single notification as read</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(140,123,232,0.12);color:#8c7be8;">PATCH</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/notifications/read-all</span><span style="font-size:12px;color:var(--muted);">Mark all notifications as read</span></div>
+            <div style="display:flex;align-items:center;gap:16px;padding:14px 16px;"><span style="font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;min-width:52px;text-align:center;background:rgba(31,163,122,0.12);color:#1fa37a;">GET</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--forest);flex:1;">/api/v1/webapp/notifications/unread-count</span><span style="font-size:12px;color:var(--muted);">Get unread count for badge</span></div>
           </div>
         </article>
 
@@ -1217,168 +1232,168 @@
             <h2 class="content-h2">Entity Definitions</h2>
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;margin:32px 0;">
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">users</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">phone</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR UK NOT NULL</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">full_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NOT NULL</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">email</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR UK NULLABLE</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">role</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM patient/doctor/admin</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">is_active</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">BOOLEAN DEFAULT true</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">phone</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR UK NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">full_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">email</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR UK NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">role</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">ENUM patient/doctor/admin</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">is_active</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">BOOLEAN DEFAULT true</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">meal_logs</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">meal_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM breakfast/lunch/dinner</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">food_items</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">JSONB [{name,qty,cal}]</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">total_calories</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">DECIMAL(8,2) ≥ 0</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">log_time</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TIMESTAMP ≤ now()</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">meal_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">ENUM breakfast/lunch/dinner</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">food_items</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">JSONB [{name,qty,cal}]</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">total_calories</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">DECIMAL(8,2) ≥ 0</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">log_time</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">TIMESTAMP ≤ now()</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">lab_reports</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">report_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM blood/urine/other</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">file_url</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT (S3 URL)</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">file_size_kb</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT ≤ 10240</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">report_date</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">DATE ≤ today</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">report_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">ENUM blood/urine/other</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">file_url</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">TEXT (S3 URL)</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">file_size_kb</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">INT ≤ 10240</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">report_date</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">DATE ≤ today</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">activity_logs</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">activity_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR walking/running/gym</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">steps</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT NULLABLE ≥ 0</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">duration_min</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT NULLABLE &gt; 0</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">calories_burned</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">DECIMAL(7,2) NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">activity_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR walking/running/gym</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">steps</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">INT NULLABLE ≥ 0</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">duration_min</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">INT NULLABLE &gt; 0</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">calories_burned</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">DECIMAL(7,2) NULLABLE</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">consultation_packages</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NOT NULL</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">price</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">DECIMAL(12,2) &gt; 0 VNĐ</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">duration_days</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT &gt; 0</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">is_active</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">BOOLEAN DEFAULT true</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">price</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">DECIMAL(12,2) &gt; 0 VNĐ</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">duration_days</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">INT &gt; 0</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">is_active</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">BOOLEAN DEFAULT true</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">payment_transactions</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">package_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → consultation_packages.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM pending/success/failed</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">sync_status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM pending/success/failed</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">sync_retry_count</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">INT DEFAULT 0 ≤ 3</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">package_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → consultation_packages.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">ENUM pending/success/failed</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">sync_status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">ENUM pending/success/failed</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">sync_retry_count</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">INT DEFAULT 0 ≤ 3</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">patient_profiles</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">transaction_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → payment_transactions.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">autofill_snapshot</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">JSONB</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">profile_status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM active/paused/completed</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">transaction_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → payment_transactions.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">autofill_snapshot</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">JSONB</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">profile_status</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">ENUM active/paused/completed</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">profile_audit_logs</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">profile_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → patient_profiles.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">field_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NOT NULL</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">old_value</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT NULLABLE</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">new_value</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">profile_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → patient_profiles.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">field_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">old_value</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">TEXT NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">new_value</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">TEXT NOT NULL</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">doctor_profiles</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id UNIQUE</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">specialty</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NULLABLE</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">license_no</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR UNIQUE NULLABLE</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">clinic_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NULLABLE</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">bio</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">user_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id UNIQUE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">specialty</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">license_no</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR UNIQUE NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">clinic_name</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">bio</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">TEXT NULLABLE</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">doctor_notifications</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">ENUM message/appointment/alert</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">content</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TEXT NOT NULL</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">is_read</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">BOOLEAN DEFAULT false</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">entity_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">VARCHAR NULLABLE</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">ENUM message/appointment/alert</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">content</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">TEXT NOT NULL</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">is_read</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">BOOLEAN DEFAULT false</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">entity_type</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">VARCHAR NULLABLE</span></div>
                 </div>
               </div>
 
-              <div style="background:#111110;border:1px solid rgba(240,237,228,0.07);overflow:hidden;">
-                <div style="padding:16px 20px;background:rgba(155,141,232,0.08);border-bottom:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:rgba(255,255,255,.82);border:1px solid var(--line);overflow:hidden;">
+                <div style="padding:16px 20px;background:rgba(140,123,232,0.08);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:'DM Mono',monospace;font-size:13px;color:#9b8de8;">menu_template_applications</span>
                   <span style="font-family:'DM Mono',monospace;font-size:10px;color:#6b6960;">PK: id UUID</span>
                 </div>
                 <div style="padding:4px 0;">
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">UUID PK</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">template_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → menu_templates.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">patient_profile_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → patient_profiles.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">FK → users.id</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid rgba(240,237,228,0.03);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">applied_snapshot</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">JSONB</span></div>
-                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(240,237,228,0.75);">applied_at</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">TIMESTAMP DEFAULT now()</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#f0a832;">id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">UUID PK</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">template_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → menu_templates.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">patient_profile_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → patient_profiles.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#9b8de8;">doctor_id</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">FK → users.id</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;border-bottom:1px solid var(--line);"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">applied_snapshot</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">JSONB</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 20px;"><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--forest);">applied_at</span><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">TIMESTAMP DEFAULT now()</span></div>
                 </div>
               </div>
 
@@ -1411,15 +1426,15 @@
     </section>
   </main>
 
-  <footer style="padding:80px 48px;border-top:1px solid rgba(240,237,228,0.07);display:flex;justify-content:space-between;align-items:flex-end;">
+  <footer style="padding:80px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;">
     <div>
-      <div style="font-size:48px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#f0ede4;">The Meal<br>Clinic</div>
-      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;margin-top:8px;">BA/PO Portfolio · HealthTech SaaS</div>
+      <div style="font-size:48px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:var(--forest);">The Meal<br>Clinic</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-top:8px;">BA/PO Portfolio · HealthTech SaaS</div>
     </div>
     <div style="text-align:right;">
-      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;">v3.2 · 30 April 2026</div>
-      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#6b6960;margin-top:8px;">PRD · SRS · FRS · ERD</div>
-      <div style="font-family:'DM Mono',monospace;font-size:11px;color:#b8e04a;margin-top:8px;">Built with precision.</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">v3.2 · 30 April 2026</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-top:8px;">PRD · SRS · FRS · ERD</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--green);margin-top:8px;">Built with precision.</div>
     </div>
   </footer>
 
