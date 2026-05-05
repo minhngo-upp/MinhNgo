@@ -3,36 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Ngo Quang Minh - Product Owner at The Meal, HealthTech AI products. Case study: The Meal Clinic v3.2 - payment-triggered data sync system.">
+  <meta property="og:title" content="Ngo Quang Minh - Product Owner Portfolio">
+  <meta property="og:description" content="HealthTech PO - AI Products - The Meal Clinic Case Study">
   <title>Ngo Quang Minh · The Meal Clinic Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lora:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fbf4e6;
-      --surface: rgba(255, 252, 244, 0.92);
-      --surface-2: #f3ead8;
-      --text: #2e3229;
-      --muted: #73786b;
-      --faint: #b5b39d;
-      --line: rgba(102, 115, 80, 0.16);
-      --green: #789569;
-      --amber: #c7904f;
-      --teal: #7da79a;
+      --bg: #f9fafb;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-2: #eef2f7;
+      --text: #0f172a;
+      --muted: #6b7280;
+      --faint: #cbd5e1;
+      --line: rgba(15, 23, 42, 0.12);
+      --green: #10b981;
+      --amber: #f59e0b;
+      --teal: #3b82f6;
       --coral: #d58a68;
       --purple: #9384c5;
-      --forest: #4c6947;
-      --forest-deep: #324734;
-      --mint-soft: rgba(120, 149, 105, 0.12);
-      --amber-soft: rgba(199, 144, 79, 0.13);
-      --shadow-soft: 0 24px 70px rgba(91, 72, 42, 0.10);
-      --shadow-card: 0 18px 42px rgba(91, 72, 42, 0.08);
+      --forest: #0f172a;
+      --forest-deep: #020617;
+      --mint-soft: rgba(16, 185, 129, 0.12);
+      --amber-soft: rgba(245, 158, 11, 0.13);
+      --shadow-soft: 0 24px 70px rgba(15, 23, 42, 0.10);
+      --shadow-card: 0 18px 42px rgba(15, 23, 42, 0.08);
       --radius: 18px;
       --mono: "DM Mono", monospace;
       --font-mono: var(--mono);
       --fg: var(--text);
       --card-border: var(--line);
-      --accent-green: #9dbb62;
+      --accent-green: #10b981;
       --display: "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --serif: "Lora", Georgia, serif;
     }
@@ -55,8 +58,8 @@
       inset: 0;
       z-index: -3;
       background:
-        linear-gradient(115deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 250, 238, 0.40) 42%, rgba(236, 230, 204, 0.28) 100%),
-        linear-gradient(180deg, #fbf4e6 0%, #fffaf0 44%, #f2ead8 100%);
+        linear-gradient(115deg, rgba(255, 255, 255, 0.86) 0%, rgba(249, 250, 251, 0.72) 42%, rgba(219, 234, 254, 0.24) 100%),
+        linear-gradient(180deg, #f9fafb 0%, #ffffff 44%, #eef2f7 100%);
     }
 
     .ecg-bg {
@@ -110,7 +113,7 @@
     .cursor.active { width: 54px; height: 54px; border-color: var(--teal); }
 
     .nav {
-      position: fixed;
+      position: sticky;
       top: 0;
       left: 0;
       right: 0;
@@ -119,7 +122,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 16px clamp(18px, 4vw, 58px);
-      background: rgba(255, 250, 240, 0.76);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(24px);
       border-bottom: 1px solid var(--line);
       font-family: var(--mono);
@@ -127,8 +130,31 @@
       text-transform: uppercase;
       letter-spacing: .04em;
     }
-    .nav-links { display: flex; gap: 20px; color: var(--muted); }
-    .nav a:hover { color: var(--forest); }
+    .nav.scrolled { box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); }
+    .nav-brand { font-weight: 700; color: var(--forest); }
+    .nav-links { display: flex; gap: 20px; color: var(--muted); align-items: center; }
+    .nav a:hover, .nav a.active { color: var(--green); }
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--forest);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-direction: column;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 999px;
+    }
 
     section { position: relative; padding: clamp(76px, 9vw, 126px) clamp(18px, 5vw, 80px); }
     .section-inner { max-width: 1240px; margin: 0 auto; position: relative; z-index: 2; }
@@ -142,7 +168,7 @@
     }
     .muted { color: var(--muted); }
     .serif-accent { font-family: var(--serif); font-style: normal; color: var(--green); font-weight: 700; }
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .75s ease, transform .75s ease, filter .75s ease; filter: blur(5px); }
+    .reveal { opacity: 1; transform: translateY(0); transition: opacity .45s ease, transform .45s ease; filter: none; }
     .reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
     .chapter-section { min-height: 100vh; scroll-margin-top: 76px; }
     .chapter-kicker {
@@ -325,6 +351,16 @@
       background: var(--forest);
       box-shadow: 0 16px 34px rgba(91, 72, 42, 0.18);
     }
+    .secondary-link {
+      background: transparent;
+      color: var(--forest);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .secondary-link:hover {
+      background: var(--surface-2);
+      color: var(--forest);
+    }
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
@@ -362,8 +398,8 @@
     .stat-bar span { display: block; height: 100%; width: 0; background: var(--green); transition: width 1.2s ease; }
     .visible .stat-bar span { width: var(--w, 80%); }
 
-    .documents { border-top: 1px solid var(--line); background: rgba(250,244,230,.82); }
-    .about, .hero, .overview, .documents { border-bottom: 1px solid var(--line); }
+    .documents, .case-study { border-top: 1px solid var(--line); background: rgba(249,250,251,.86); }
+    .about, .experience, .hero, .overview, .documents, .case-study, .contact { border-bottom: 1px solid var(--line); }
     .chapter-section::after {
       content: attr(data-chapter);
       position: absolute;
@@ -395,7 +431,7 @@
       top: 58px;
       z-index: 50;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(7, minmax(128px, 1fr));
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: rgba(255,252,244,.90);
@@ -420,6 +456,74 @@
     .tab-btn.active { color: #fff; background: var(--green); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+    .tab-progress {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+    .tab-progress li {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .tab-progress li.active {
+      border-color: rgba(16,185,129,.45);
+      color: var(--green);
+      background: rgba(16,185,129,.10);
+    }
+    .table-wrapper {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 24px 0;
+    }
+    .table-wrapper > .data-table { margin: 0 !important; }
+    .document-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 28px 0 42px;
+    }
+    .document-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .document-card h3 { margin: 0; font-size: 20px; }
+    .document-card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .document-card a { color: var(--green); font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
+    .techspec-details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin: 16px 0;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .techspec-details > summary {
+      cursor: pointer;
+      padding: 18px 22px;
+      font-weight: 800;
+      color: var(--forest);
+      list-style-position: inside;
+    }
+    .techspec-details > .details-body { padding: 0 22px 22px; }
     .doc-section { margin: 64px 0; }
     .portfolio-step {
       display: grid;
@@ -830,6 +934,53 @@
       line-height: 1.5;
     }
 
+    .contact {
+      background: #ffffff;
+      padding-top: clamp(72px, 8vw, 110px);
+      padding-bottom: clamp(72px, 8vw, 110px);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      gap: clamp(24px, 5vw, 70px);
+      align-items: start;
+    }
+    .contact h2 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.04;
+      font-weight: 800;
+    }
+    .contact p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 720px;
+    }
+    .contact-links {
+      display: grid;
+      gap: 10px;
+    }
+    .contact-links a {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--forest);
+      font-weight: 700;
+      box-shadow: var(--shadow-card);
+    }
+    .contact-links span {
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
     footer { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
     .footer-brand { font-family: var(--display); font-size: 48px; line-height: .95; font-weight: 800; color: var(--forest); letter-spacing: -0.03em; }
     .footer-sub { margin-top: 8px; color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
@@ -840,7 +991,7 @@
       body { cursor: auto; }
       .cursor, .cursor-dot { display: none; }
       .journey-rail { display: none; }
-      .bio-grid, .grid-2, .grid-3, .grid-4, .bridge, .number-grid, .stat-row, .ui-showcase-intro, .ui-feature, .ui-feature:nth-child(even), .ui-map { grid-template-columns: 1fr; }
+      .bio-grid, .grid-2, .grid-3, .grid-4, .bridge, .number-grid, .stat-row, .ui-showcase-intro, .ui-feature, .ui-feature:nth-child(even), .ui-map, .document-grid, .contact-grid { grid-template-columns: 1fr; }
       .ui-feature:nth-child(even) .ui-feature-visual { order: 0; border-left: 0; border-right: 0; }
       .ui-feature-visual { border-right: 0; border-bottom: 1px solid var(--line); }
       .portfolio-step { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
@@ -849,10 +1000,35 @@
       .overview-grid { grid-template-columns: repeat(2, 1fr); }
       .flow-strip { grid-template-columns: 1fr; }
       .flow-step::after { display: none; }
-      .tab-bar { grid-template-columns: 1fr; position: static; }
-      .tab-btn { border-right: 0; border-bottom: 1px solid var(--line); }
-      .nav { align-items: flex-start; gap: 12px; }
-      .nav-links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+      .tab-bar {
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(128px, max-content);
+        grid-template-columns: none;
+        position: sticky;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .tab-bar::-webkit-scrollbar { display: none; }
+      .tab-btn { border-right: 1px solid var(--line); border-bottom: 0; white-space: nowrap; }
+      .nav { gap: 12px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255,255,255,.96);
+        box-shadow: var(--shadow-soft);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 10px; }
       .api-row { flex-wrap: wrap; }
       footer { padding: 56px 24px; flex-direction: column; align-items: flex-start !important; gap: 24px; }
       .footer-meta { text-align: left; }
@@ -884,30 +1060,40 @@
     </svg>
   </div>
   <div class="journey-rail" aria-hidden="true">
-    <span class="journey-dot active" data-dot="about-me"></span>
-    <span class="journey-dot" data-dot="project-hero"></span>
-    <span class="journey-dot" data-dot="overview"></span>
+    <span class="journey-dot active" data-dot="about"></span>
+    <span class="journey-dot" data-dot="experience"></span>
+    <span class="journey-dot" data-dot="case-study"></span>
     <span class="journey-dot" data-dot="documents"></span>
+    <span class="journey-dot" data-dot="contact"></span>
   </div>
   <div class="cursor"></div>
   <div class="cursor-dot"></div>
 
-  <nav class="nav" aria-label="Primary navigation">
-    <a href="#about-me">Ngo Quang Minh</a>
-    <div class="nav-links">
-      <a href="#about-me">About</a>
-      <a href="#overview">Overview</a>
-      <a href="#documents">Documents</a>
+  <nav class="nav" id="navbar" aria-label="Primary navigation">
+    <a class="nav-brand" href="#about">Ngo Quang Minh</a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="primary-menu">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#case-study">Case Study</a>
+      <a href="#case-study" data-tab-target="tab-documents">Documents</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
   <main>
-    <section class="about chapter-section" id="about-me" data-chapter="about-me">
+    <section class="about chapter-section" id="about" data-chapter="about">
       <div class="section-inner about-grid">
         <div class="identity reveal">
           <div class="mono-label">Product Owner · HealthTech · AI Digital Products</div>
           <h1>Ngo Quang Min<span class="serif-accent">h</span></h1>
           <div class="role-line">Building AI-powered products from research, roadmap, requirements, delivery, and post-launch iteration.</div>
+          <div class="hero-actions about-actions">
+            <a class="live-webapp-link" href="#case-study" data-tab-target="tab-overview">View Case Study</a>
+            <a class="live-webapp-link secondary-link" href="#contact">Email / Contact</a>
+          </div>
         </div>
 
         <div class="bio-grid">
@@ -939,7 +1125,14 @@
           <span style="display:inline-flex;padding:5px 14px;border:1px solid rgba(18,63,51,0.18);border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;color:#63746f;background:rgba(255,255,255,0.72);">ERD</span>
         </div>
 
-        <div class="timeline reveal">
+      </div>
+    </section>
+
+    <section class="experience chapter-section" id="experience" data-chapter="experience">
+      <div class="section-inner">
+        <div class="chapter-kicker reveal">Experience</div>
+        <h2 class="section-title reveal">Product ownership across HealthTech, AI products, and business systems.</h2>
+        <div class="timeline reveal experience-timeline">
           <div class="timeline-entry">
             <div class="timeline-year">Aug 2025 — now</div>
             <div class="timeline-body"><div class="timeline-title">Product Owner</div><div class="timeline-context">The Meal</div><div class="timeline-impact">Grew the mobile product to 10,000 organic users in 2 months through AI-powered features, positioning, onboarding, and post-launch iteration.</div></div>
@@ -954,7 +1147,7 @@
           </div>
         </div>
 
-        <a class="scroll-cta" href="#project-hero">Case Study ↓</a>
+        <a class="scroll-cta" href="#case-study">Case Study ↓</a>
       </div>
     </section>
 
@@ -985,16 +1178,18 @@
       </div>
     </section>
 
-    <section class="documents chapter-section" id="documents" data-chapter="documents">
+    <section class="documents case-study chapter-section" id="case-study" data-chapter="case-study">
       <div class="section-inner">
-        <div class="chapter-kicker reveal">Document System</div>
-        <h2 class="section-title reveal">Five documents, one complete product story.</h2>
-        <div class="tab-bar reveal" role="tablist" aria-label="Document sections">
-          <button class="tab-btn active" data-tab="portfolio" role="tab">Portfolio</button>
-          <button class="tab-btn" data-tab="prd" role="tab">PRD</button>
-          <button class="tab-btn" data-tab="srs" role="tab">SRS</button>
-          <button class="tab-btn" data-tab="frs" role="tab">FRS</button>
-          <button class="tab-btn" data-tab="erd" role="tab">ERD</button>
+        <div class="chapter-kicker reveal">Case Study</div>
+        <h2 class="section-title reveal">The Meal Clinic v3.2, organized for recruiters and engineering reviewers.</h2>
+        <div class="tab-bar reveal" role="tablist" aria-label="Case study sections">
+          <button class="tab-btn active" id="tab-overview-control" data-tab="tab-overview" role="tab" aria-selected="true" aria-controls="tab-overview">Overview</button>
+          <button class="tab-btn" id="tab-problem-control" data-tab="tab-problem" role="tab" aria-selected="false" aria-controls="tab-problem">Problem</button>
+          <button class="tab-btn" id="tab-solution-control" data-tab="tab-solution" role="tab" aria-selected="false" aria-controls="tab-solution">Solution</button>
+          <button class="tab-btn" id="tab-evidence-control" data-tab="tab-evidence" role="tab" aria-selected="false" aria-controls="tab-evidence">Evidence</button>
+          <button class="tab-btn" id="tab-roadmap-control" data-tab="tab-roadmap" role="tab" aria-selected="false" aria-controls="tab-roadmap">Roadmap</button>
+          <button class="tab-btn" id="tab-documents-control" data-tab="tab-documents" role="tab" aria-selected="false" aria-controls="tab-documents">Documents</button>
+          <button class="tab-btn" id="tab-techspec-control" data-tab="tab-techspec" role="tab" aria-selected="false" aria-controls="tab-techspec">Tech Spec</button>
         </div>
 
         <article class="tab-panel active" id="portfolio">
@@ -1715,6 +1910,20 @@
     </section>
   </main>
 
+  <section class="contact chapter-section" id="contact" data-chapter="contact">
+    <div class="section-inner contact-grid">
+      <div>
+        <div class="chapter-kicker reveal">Contact</div>
+        <h2 class="reveal">Open to PO/BA roles in HealthTech &amp; AI products.</h2>
+        <p class="reveal">I am available for product owner, business analyst, and digital product roles where healthcare workflows, user research, and AI-enabled delivery need to become practical software.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:minhngo.neu@gmail.com">minhngo.neu@gmail.com <span>Email</span></a>
+        <a href="https://github.com/minhngo-upp" target="_blank" rel="noopener noreferrer">github.com/minhngo-upp <span>GitHub</span></a>
+      </div>
+    </div>
+  </section>
+
   <footer style="padding:80px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;">
     <div>
       <div style="font-size:48px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:var(--forest);">The Meal<br>Clinic</div>
@@ -1728,58 +1937,314 @@
   </footer>
 
   <script>
-    const cursor = document.querySelector('.cursor');
-    const cursorDot = document.querySelector('.cursor-dot');
-    window.addEventListener('pointermove', (event) => {
-      if (!cursor || !cursorDot) return;
-      cursor.style.left = `${event.clientX}px`;
-      cursor.style.top = `${event.clientY}px`;
-      cursorDot.style.left = `${event.clientX}px`;
-      cursorDot.style.top = `${event.clientY}px`;
-    });
-    document.querySelectorAll('a, button').forEach((el) => {
-      el.addEventListener('mouseenter', () => cursor?.classList.add('active'));
-      el.addEventListener('mouseleave', () => cursor?.classList.remove('active'));
-    });
+    const CASE_STEPS = [
+      '01 Problem',
+      '02 Context',
+      '03 Alternatives',
+      '04 Solution',
+      '05 Evidence',
+      '06 Roadmap',
+      '07 Tech Spec'
+    ];
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        if (entry.target.classList.contains('skill-card')) {
-          entry.target.classList.add('in-view');
-        } else {
-          entry.target.classList.add('visible');
-        }
+    function makeProgress(activeIndexes) {
+      const list = document.createElement('ol');
+      list.className = 'tab-progress';
+      CASE_STEPS.forEach((label, index) => {
+        const item = document.createElement('li');
+        item.textContent = label;
+        item.classList.toggle('active', activeIndexes.includes(index));
+        list.appendChild(item);
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-    document.querySelectorAll('.skill-card').forEach(el => revealObserver.observe(el));
+      return list;
+    }
 
-    const chapterObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.id;
+    function makePanel(id, controlId, activeIndexes) {
+      const panel = document.createElement('article');
+      panel.className = `tab-panel${id === 'tab-overview' ? ' active' : ''}`;
+      panel.id = id;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', controlId);
+      panel.appendChild(makeProgress(activeIndexes));
+      return panel;
+    }
+
+    function moveChildren(source, target) {
+      while (source.firstChild) target.appendChild(source.firstChild);
+    }
+
+    function buildDocumentCards() {
+      const section = document.createElement('div');
+      section.className = 'doc-section reveal visible';
+      section.innerHTML = `
+        <h3 class="doc-heading">Source Documents</h3>
+        <p class="doc-copy">The detailed product documents remain available for deeper review. Each card links to the source file in the repository when the file exists.</p>
+        <div class="document-grid">
+          <article class="document-card">
+            <h3>PRD</h3>
+            <p>Product goals, target users, success metrics, and key flows for the payment-triggered sync system.</p>
+            <a href="PRD_v3.2.3.docx">Download PRD</a>
+          </article>
+          <article class="document-card">
+            <h3>SRS</h3>
+            <p>Functional requirements, non-functional requirements, API endpoints, and traceability links.</p>
+            <a href="SRS_v3.2.3.docx">Download SRS</a>
+          </article>
+          <article class="document-card">
+            <h3>FRS</h3>
+            <p>Module-level behavior, error flows, role matrix, and business rules for delivery planning.</p>
+            <a href="FRS_v3.2.3.docx">Download FRS</a>
+          </article>
+          <article class="document-card">
+            <h3>ERD</h3>
+            <p>PostgreSQL entity definitions, relationships, constraints, and schema rationale.</p>
+            <a href="ERD_v3.2.3.docx">Download ERD</a>
+          </article>
+        </div>
+      `;
+      return section;
+    }
+
+    function makeTechSpecDetails(title, sourcePanel) {
+      const details = document.createElement('details');
+      details.className = 'techspec-details';
+      details.open = title === 'SRS - FR, NFR, API Endpoints';
+      const summary = document.createElement('summary');
+      summary.textContent = title;
+      const body = document.createElement('div');
+      body.className = 'details-body';
+      moveChildren(sourcePanel, body);
+      details.append(summary, body);
+      sourcePanel.remove();
+      return details;
+    }
+
+    function buildFullFrAccordion() {
+      const details = document.createElement('details');
+      details.className = 'techspec-details';
+      details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = 'Functional Requirements - FR-001 to FR-027';
+      const body = document.createElement('div');
+      body.className = 'details-body';
+      body.innerHTML = `
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Requirement</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>FR-001</td><td>Log meals</td><td>Patient records meal entries and food items in the Mobile App.</td></tr>
+              <tr><td>FR-002</td><td>Upload lab reports</td><td>Patient uploads supported lab files for clinical review.</td></tr>
+              <tr><td>FR-003</td><td>Log activity</td><td>Patient records activity data for the 30-day health snapshot.</td></tr>
+              <tr><td>FR-004</td><td>Import activity</td><td>System imports authorized activity data into the tracking dataset.</td></tr>
+              <tr><td>FR-005</td><td>Buy consultation package</td><td>Patient selects a doctor package and starts payment.</td></tr>
+              <tr><td>FR-006</td><td>Record payment transaction</td><td>Backend stores payment status and package metadata.</td></tr>
+              <tr><td>FR-007</td><td>Validate HMAC webhook</td><td>Backend verifies gateway webhook authenticity before processing.</td></tr>
+              <tr><td>FR-008</td><td>Trigger Sync Job <=5s</td><td>Successful payment creates a Redis queue job within five seconds.</td></tr>
+              <tr><td>FR-009</td><td>Generate autofill snapshot</td><td>Sync engine collects 30-day meals, labs, and activity records.</td></tr>
+              <tr><td>FR-010</td><td>Retry sync failures</td><td>System retries failed sync jobs up to three times.</td></tr>
+              <tr><td>FR-011</td><td>Create PatientProfile</td><td>Webapp receives a structured doctor-ready patient profile.</td></tr>
+              <tr><td>FR-012</td><td>Show active patient list</td><td>Doctor sees patients with active paid consultation packages.</td></tr>
+              <tr><td>FR-013</td><td>View autofilled profile</td><td>Doctor opens synced overview, meals, labs, and activity sections.</td></tr>
+              <tr><td>FR-014</td><td>Edit patient profile</td><td>Doctor can update clinical fields after review.</td></tr>
+              <tr><td>FR-015</td><td>Create AuditLog</td><td>Every profile edit records doctor, field, old value, new value, and timestamp.</td></tr>
+              <tr><td>FR-016</td><td>Create doctor notification</td><td>System notifies doctor when a synced profile is ready.</td></tr>
+              <tr><td>FR-017</td><td>View notification center</td><td>Doctor can inspect sync, patient, and follow-up notifications.</td></tr>
+              <tr><td>FR-018</td><td>Manage menu templates</td><td>Doctor creates and updates reusable diet menu templates.</td></tr>
+              <tr><td>FR-019</td><td>Apply template to patient</td><td>Doctor applies a saved menu template without overwriting care plan history.</td></tr>
+              <tr><td>FR-020</td><td>Upload and scan menu</td><td>Doctor uploads menu files for OCR extraction into draft food items.</td></tr>
+              <tr><td>FR-021</td><td>View KPI dashboard</td><td>Doctor sees operational and patient follow-up metrics.</td></tr>
+              <tr><td>FR-022</td><td>Manage appointments</td><td>Doctor reviews consultation schedule alongside patient context.</td></tr>
+              <tr><td>FR-023</td><td>Use patient messages</td><td>Doctor follows up with patients from the Webapp workspace.</td></tr>
+              <tr><td>FR-024</td><td>Monitor sync status</td><td>Admin can inspect sync success, failure, and retry status.</td></tr>
+              <tr><td>FR-025</td><td>Control sync feature flag</td><td>Admin can disable or enable sync safely per rollout need.</td></tr>
+              <tr><td>FR-026</td><td>Mark notification read</td><td>Doctor can mark one or all notifications as read.</td></tr>
+              <tr><td>FR-027</td><td>Unread count endpoint</td><td>Webapp can request current unread notification count for the bell badge.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      details.append(summary, body);
+      return details;
+    }
+
+    function buildCaseStudyTabs() {
+      const holder = document.querySelector('#case-study .section-inner');
+      const oldPortfolio = document.getElementById('portfolio');
+      if (!holder || !oldPortfolio || document.getElementById('tab-overview')) return;
+
+      const steps = Array.from(oldPortfolio.querySelectorAll(':scope > .portfolio-step'));
+      const story = oldPortfolio.querySelector(':scope > .blockquote');
+      const legacyPanels = ['prd', 'srs', 'frs', 'erd'].map((id) => document.getElementById(id)).filter(Boolean);
+
+      const overview = makePanel('tab-overview', 'tab-overview-control', [0, 3]);
+      const problem = makePanel('tab-problem', 'tab-problem-control', [0, 1, 2]);
+      const solution = makePanel('tab-solution', 'tab-solution-control', [3]);
+      const evidence = makePanel('tab-evidence', 'tab-evidence-control', [4]);
+      const roadmap = makePanel('tab-roadmap', 'tab-roadmap-control', [5]);
+      const documents = makePanel('tab-documents', 'tab-documents-control', []);
+      const techSpec = makePanel('tab-techspec', 'tab-techspec-control', [6]);
+
+      const metrics = document.querySelector('#overview .overview-grid')?.cloneNode(true);
+      const overviewIntro = document.createElement('div');
+      overviewIntro.className = 'doc-section reveal visible';
+      overviewIntro.innerHTML = `
+        <h3 class="doc-heading">Case Study Overview</h3>
+        <p class="doc-copy">Payment-triggered data sync turns patient tracking data into a doctor-ready profile without manual reconstruction.</p>
+        <div class="hero-actions">
+          <a class="live-webapp-link" href="https://webapp-lemon-sigma-88.vercel.app/" target="_blank" rel="noopener noreferrer">View Live Webapp ↗</a>
+        </div>
+      `;
+      overview.appendChild(overviewIntro);
+      if (metrics) overview.appendChild(metrics);
+      if (story) overview.appendChild(story);
+
+      steps.slice(0, 3).forEach((step) => problem.appendChild(step));
+      if (steps[3]) solution.appendChild(steps[3]);
+      if (steps[4]) evidence.appendChild(steps[4]);
+      steps.slice(5, 7).forEach((step) => roadmap.appendChild(step));
+      documents.appendChild(buildDocumentCards());
+
+      const techSpecTitles = {
+        prd: 'PRD - Goals and Key Flows',
+        srs: 'SRS - FR, NFR, API Endpoints',
+        frs: 'FRS - Modules, Role Matrix, Business Rules',
+        erd: 'ERD - Entity Definitions'
+      };
+      techSpec.appendChild(buildFullFrAccordion());
+      legacyPanels.forEach((panel) => {
+        techSpec.appendChild(makeTechSpecDetails(techSpecTitles[panel.id] || panel.id.toUpperCase(), panel));
+      });
+
+      oldPortfolio.remove();
+      holder.append(overview, problem, solution, evidence, roadmap, documents, techSpec);
+    }
+
+    function wrapTables() {
+      document.querySelectorAll('table.data-table').forEach((table) => {
+        if (table.parentElement?.classList.contains('table-wrapper')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-wrapper';
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+    }
+
+    function activateTab(tabId, shouldScroll = false) {
+      const target = document.getElementById(tabId);
+      if (!target) return;
+      document.querySelectorAll('#case-study .tab-btn').forEach((button) => {
+        const active = button.dataset.tab === tabId;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('#case-study .tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      if (shouldScroll) scrollToAnchor('#case-study');
+    }
+
+    function scrollToAnchor(hash) {
+      const target = document.querySelector(hash);
+      if (!target) return;
+      const offset = 82;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      buildCaseStudyTabs();
+      wrapTables();
+
+      const cursor = document.querySelector('.cursor');
+      const cursorDot = document.querySelector('.cursor-dot');
+      window.addEventListener('pointermove', (event) => {
+        if (!cursor || !cursorDot) return;
+        cursor.style.left = `${event.clientX}px`;
+        cursor.style.top = `${event.clientY}px`;
+        cursorDot.style.left = `${event.clientX}px`;
+        cursorDot.style.top = `${event.clientY}px`;
+      });
+      document.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('mouseenter', () => cursor?.classList.add('active'));
+        el.addEventListener('mouseleave', () => cursor?.classList.remove('active'));
+      });
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          if (entry.target.classList.contains('skill-card')) {
+            entry.target.classList.add('in-view');
+          } else {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+      document.querySelectorAll('.skill-card').forEach(el => revealObserver.observe(el));
+
+      const nav = document.getElementById('navbar');
+      const navLinks = document.querySelector('.nav-links');
+      const navToggle = document.querySelector('.nav-toggle');
+      navToggle?.addEventListener('click', () => {
+        const open = navLinks?.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      const trackedSections = Array.from(document.querySelectorAll('#about, #experience, #case-study, #contact'));
+      function updateActiveChrome() {
+        const activeSection = trackedSections.reduce((current, section) => {
+          const rect = section.getBoundingClientRect();
+          const currentRect = current.getBoundingClientRect();
+          const sectionScore = Math.abs(rect.top - 120);
+          const currentScore = Math.abs(currentRect.top - 120);
+          return sectionScore < currentScore ? section : current;
+        }, trackedSections[0]);
+        const id = activeSection?.id;
         document.querySelectorAll('.journey-dot').forEach((dot) => {
           dot.classList.toggle('active', dot.dataset.dot === id);
         });
-      });
-    }, { threshold: 0.42 });
-    document.querySelectorAll('.chapter-section').forEach((section) => chapterObserver.observe(section));
+        document.querySelectorAll('.nav-links a').forEach((link) => {
+          const linkHash = new URL(link.href).hash.replace('#', '');
+          link.classList.toggle('active', linkHash === id && !link.dataset.tabTarget);
+        });
+      }
 
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY || 0;
-      document.documentElement.style.setProperty('--scroll-shift', `${Math.round(y * 0.05)}px`);
-      document.querySelector('.ecg-bg')?.style.setProperty('transform', `translateY(${Math.min(y * 0.018, 80)}px)`);
-    }, { passive: true });
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY || 0;
+        nav?.classList.toggle('scrolled', y > 10);
+        updateActiveChrome();
+        document.documentElement.style.setProperty('--scroll-shift', `${Math.round(y * 0.05)}px`);
+        document.querySelector('.ecg-bg')?.style.setProperty('transform', `translateY(${Math.min(y * 0.018, 80)}px)`);
+      }, { passive: true });
+      updateActiveChrome();
 
-    document.querySelectorAll('.tab-btn').forEach((button) => {
-      button.addEventListener('click', () => {
-        const tab = button.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.toggle('active', btn === button));
-        document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.toggle('active', panel.id === tab));
+      document.querySelectorAll('#case-study .tab-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          activateTab(button.dataset.tab, false);
+          history.replaceState(null, '', `#${button.dataset.tab}`);
+        });
       });
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const hash = link.getAttribute('href');
+          if (!hash || hash === '#') return;
+          const tabTarget = link.dataset.tabTarget;
+          if (tabTarget) activateTab(tabTarget, false);
+          if (document.querySelector(hash)) {
+            event.preventDefault();
+            scrollToAnchor(hash);
+            navLinks?.classList.remove('open');
+            navToggle?.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      const hashId = window.location.hash.slice(1);
+      if (hashId && document.getElementById(hashId)?.closest('#case-study')) {
+        activateTab(hashId, true);
+      }
     });
-
   </script>
 </body>
 </html>
